@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia Reforma Tributária 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: guia de consulta com cara de produto digital
+   IDEA painel fiscal moderno: hero escuro com grade fina, cartões claros, índice que acompanha a leitura
+   PICTURE régua da transição 2026–2033 num cartão que sobrepõe o hero
+   COLOUR branco, tinta #0b1220, hero #0a0f1c, esmeralda #059669 dominante, âmbar #f59e0b só no teste
+   TYPE Plus Jakarta Sans 800 + Inter
+   LAYOUT laptop: hero + cartão da régua; índice fixo à esquerda com destaque da seção atual; celular: índice em pílulas roláveis */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--card:light-dark(#ffffff,#111a2e);--ink:light-dark(#0b1220,#e8edf5);--mute:light-dark(#5b6578,#94a0b8);--line:light-dark(#e5e8ef,#1f2a40);--soft:light-dark(#f4f6f9,#0f1729);--acc:light-dark(#059669,#34d399);--accink:light-dark(#065f46,#6ee7b7);--accsoft:light-dark(#ecfdf5,#0b2a22);--warnb:light-dark(#d97706,#fbbf24);--warn:light-dark(#fffbeb,#2a2010);--old:light-dark(#cbd2dc,#334155);--hero:#0a0f1c;--big:light-dark(#0a0f1c,#065f46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.025em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;color:#fff;max-width:14ch}
+h2{font-size:clamp(25px,3vw,32px);font-weight:800;margin:72px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .n{color:var(--acc);margin-right:.35em}
+h3{font-size:18px;font-weight:700;margin:26px 0 8px}
+p{margin:10px 0}
+a{color:var(--accink);text-underline-offset:3px;text-decoration-thickness:1px}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font:800 15px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.top .go{font-size:14px;font-weight:600;text-decoration:none;color:#fff;background:var(--ink);padding:8px 14px;border-radius:999px;white-space:nowrap}
+:root[data-theme=dark] .top .go{color:#0b1220}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top .go{color:#0b1220}}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--acc)}
+header{background:var(--hero);color:#b8c2d6;padding-block:clamp(48px,7vw,96px) clamp(88px,10vw,128px);background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#a7f3d0;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);padding:5px 12px;border-radius:999px;margin-bottom:20px}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399}
+header p{max-width:62ch;font-size:18px;margin-top:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:36px}
+.figs div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.figs b{display:block;font:800 34px/1.1 "Plus Jakarta Sans",sans-serif;color:#fff;white-space:nowrap;letter-spacing:-.03em}
+.figs div:nth-child(2) b{color:#34d399}
+.figs span{font-size:14px;line-height:1.4;display:block;margin-top:6px}
+.ruler>.wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);margin-top:-72px;position:relative;box-shadow:0 1px 2px rgba(10,15,28,.06),0 12px 32px -16px rgba(10,15,28,.25)}
+.ruler h3{margin:0 0 14px;font-size:20px}
+.yr{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,15em);gap:14px;align-items:center;padding:7px 10px;border-radius:10px}
+.yr b{font:700 15px "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums}
+.yr small{font-size:13px;color:var(--mute);line-height:1.3}
+.bar{display:flex;gap:2px;height:14px;border-radius:999px;overflow:hidden;background:var(--soft)}
+.bar i{height:100%;border-radius:999px}.o{background:var(--old)}.n{background:var(--acc)}.t{background:var(--warnb)}
+.yr.now{background:var(--accsoft)}
+.yr.now small{color:var(--accink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin:14px 10px 0}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:8px 64px}
+.toc{position:sticky;top:76px;align-self:start;font-size:14px;padding-top:72px;max-height:calc(100vh - 90px);overflow:auto}
+.toc b{display:block;margin:0 0 10px 12px;color:var(--mute);font-weight:600;font-size:13px}
+.toc a{display:block;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--mute);line-height:1.35}
+.toc a:hover{color:var(--ink);background:var(--soft)}
+.toc a.on{color:var(--accink);background:var(--accsoft);font-weight:600}
+main{max-width:800px}
+ul,ol{padding-left:20px;margin:8px 0}li{margin:5px 0}li::marker{color:var(--acc)}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;padding:11px 14px;font-size:13px;font-weight:600;color:var(--mute);background:var(--soft);border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:var(--accsoft);color:var(--accink)}
+tr.hl td b{color:inherit}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.box{background:var(--soft);border:1px solid var(--line);padding:16px 18px;margin:16px 0;border-radius:14px}
+.box.ex{background:var(--accsoft);border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.box.warn{background:var(--warn);border-color:color-mix(in srgb,var(--warnb) 35%,transparent)}
+.box .scroll{background:var(--card)}
+.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px}
+.laws{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.laws a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.laws a:hover{border-color:var(--acc);color:var(--accink)}
+details{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:10px 0;background:var(--card)}
+details[open]{background:var(--soft)}
+summary{font-weight:600;cursor:pointer;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 14px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:12px 0}
+dt{font-weight:600}dd{margin:0;color:var(--mute)}
+.chk{list-style:none;padding:0;display:grid;gap:8px}
+.chk li{margin:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.chk label:hover{border-color:var(--acc)}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);margin:18px 0;background:var(--card);box-shadow:0 1px 2px rgba(10,15,28,.05),0 16px 40px -24px rgba(10,15,28,.3)}
+.calc label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.calc input,.calc select{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.calc input:focus,.calc select:focus{outline:2px solid var(--acc);outline-offset:1px;background:var(--card)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;align-content:start}
+.out div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.out small{display:block;font-size:13px;color:var(--mute)}
+.out strong{font:800 22px "Plus Jakarta Sans",sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.out .big{background:var(--big);color:#fff;grid-column:1/-1}
+.out .big small{color:#a7f3d0}
+.out .big strong{font-size:34px}
+.out p{grid-column:1/-1;font-size:13px;color:var(--mute);margin:4px 0 0;line-height:1.5}
+.calc button{font:600 14px Inter,sans-serif;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.calc button:hover{border-color:var(--acc)}
+footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;color:var(--mute);background:var(--soft)}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:sticky;top:56px;z-index:10;padding:10px 0;margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);max-height:none;scrollbar-width:none}.toc b{display:none}.toc a{border:1px solid var(--line);border-radius:999px;padding:6px 12px}h2{margin-top:52px}html{scroll-padding-top:120px}}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.yr{grid-template-columns:44px minmax(0,1fr)}.yr small{grid-column:2}table{font-size:13px}th,td{padding:8px 10px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}.top .go{display:none}}
+</style>
+</head>
+<body>
+
+
+<div class="top band"><div class="wrap"><a class="brand" href="#"><i>%</i>Reforma Tributária 2027</a><a class="go" href="#calculadora">Abrir calculadora</a></div><div class="prog" id="prog"></div></div>
+<header class="band"><div class="wrap">
+<span class="tag">Atualizado em dezembro de 2026</span>
+<h1>Reforma Tributária: guia de 2027</h1>
+<p>Em 2027 PIS e Cofins acabam e a CBS entra para valer; o IPI vai a zero para quase tudo e começa o Imposto Seletivo. ICMS e ISS continuam como hoje até 2028 e são reduzidos até sumir em 2033. Este guia explica o que muda, quem sente mais e o que fazer, com a base legal de cada ponto.</p>
+<div class="figs">
+<div><b>5 → 3</b><span>tributos sobre consumo viram CBS, IBS e Imposto Seletivo</span></div>
+<div><b>11,2%</b><span>CBS cobrada em 2027 (referência de 11,3% calculada pelo TCU)</span></div>
+<div><b>~28%</b><span>CBS + IBS estimados no sistema completo</span></div>
+<div><b>2033</b><span>fim do ICMS e do ISS</span></div>
+</div></div></header>
+
+<section class="ruler band" aria-label="Linha do tempo"><div class="wrap">
+<h3>A transição, ano a ano</h3>
+<div id="ruler"></div>
+<div class="key"><span style="--c:var(--old)">Sistema antigo (PIS, Cofins, IPI, ICMS, ISS)</span><span style="--c:var(--navy)">Sistema novo (CBS, IBS)</span><span style="--c:#e0a43a">Alíquota-teste</span><span>Proporções ilustrativas</span></div>
+</div></section>
+
+<div class="band"><div class="wrap layout">
+<nav class="toc" aria-label="Índice"><b>Neste guia</b>
+<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
+</nav>
+<main>
+
+<h2 id="ideia">1. A ideia central</h2>
+<p>A reforma troca <b>cinco tributos sobre o consumo</b> por um <b>IVA dual</b> (dois impostos com as mesmas regras, um federal e outro de estados e municípios) e cria um imposto extra sobre produtos nocivos.</p>
+<div class="scroll"><table><tr><th>Sai</th><th>Entra</th><th>Quem administra</th></tr>
+<tr><td>PIS, Cofins e IPI</td><td><b>CBS</b>, Contribuição sobre Bens e Serviços</td><td>Receita Federal</td></tr>
+<tr><td>ICMS e ISS</td><td><b>IBS</b>, Imposto sobre Bens e Serviços</td><td>Comitê Gestor do IBS (estados e municípios)</td></tr>
+<tr><td>—</td><td><b>IS</b>, Imposto Seletivo</td><td>Receita Federal</td></tr></table></div>
+<h3>Os princípios novos</h3>
+<div class="two"><ul>
+<li><b>Base ampla:</b> incide sobre bens, serviços, direitos e intangíveis, sem a antiga separação entre mercadoria (ICMS) e serviço (ISS).</li>
+<li><b>Imposto por fora:</b> a CBS e o IBS não entram na própria base de cálculo, nem na de um no outro.</li>
+<li><b>Destino:</b> o IBS vai para o estado e o município onde está o consumidor, o que encerra a guerra fiscal.</li>
+</ul><ul>
+<li><b>Não cumulatividade plena:</b> crédito sobre praticamente tudo o que a empresa adquire.</li>
+<li><b>Legislação única:</b> as mesmas regras de IBS em todo o país, com alíquota própria de cada ente.</li>
+<li><b>Split payment:</b> o imposto é separado no momento do pagamento.</li>
+</ul></div>
+<div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener">EC 132/2023 ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+
+<h2 id="cronograma">2. Cronograma completo</h2>
+<div class="scroll"><table><tr><th>Ano</th><th>CBS</th><th>IBS</th><th>PIS/Cofins</th><th>IPI</th><th>ICMS e ISS</th></tr>
+<tr><td class="num">2026</td><td>0,9% (teste)</td><td>0,1% (teste)</td><td>Normal</td><td>Normal</td><td>Normal</td></tr>
+<tr class="hl"><td class="num">2027</td><td><b>Integral</b></td><td>0,1% (teste)</td><td><b>Extintos</b></td><td><b>Zero*</b></td><td>Normal</td></tr>
+<tr><td class="num">2028</td><td>Integral</td><td>0,1% (teste)</td><td>—</td><td>Zero*</td><td>Normal</td></tr>
+<tr><td class="num">2029</td><td>Integral</td><td>10% do total</td><td>—</td><td>Zero*</td><td>90%</td></tr>
+<tr><td class="num">2030</td><td>Integral</td><td>20%</td><td>—</td><td>Zero*</td><td>80%</td></tr>
+<tr><td class="num">2031</td><td>Integral</td><td>30%</td><td>—</td><td>Zero*</td><td>70%</td></tr>
+<tr><td class="num">2032</td><td>Integral</td><td>40%</td><td>—</td><td>Zero*</td><td>60%</td></tr>
+<tr><td class="num">2033</td><td>Integral</td><td><b>Integral</b></td><td>—</td><td>Zero*</td><td><b>Extintos</b></td></tr></table></div>
+<p style="font-size:14px;color:var(--mute)">* Exceto produtos com fabricação incentivada na Zona Franca de Manaus. Em 2027 e 2028 a CBS é a referência menos 0,1 ponto (11,3% − 0,1 = 11,2%), para compensar o IBS de teste de 0,1%.</p>
+<div class="box"><p><b>Trava da carga:</b> a alíquota de referência é calibrada para manter a arrecadação atual. A lei prevê avaliações periódicas e, se a soma de CBS e IBS passar de 26,5%, o governo deve propor medidas para reduzi-la.</p></div>
+
+<h2 id="2027">3. O que muda em 2027</h2>
+<ol>
+<li><b>PIS e Cofins acabam</b> e entra a <b>CBS</b>: <b>11,2%</b> em 2027 e 2028 (referência de 11,3% calculada pelo TCU, menos 0,1 ponto), sujeita à resolução do Senado. Detalhes na seção 4.</li>
+<li><b>IPI com alíquota zero</b> para quase todos os produtos, exceto os ligados à Zona Franca de Manaus.</li>
+<li><b>Começa o Imposto Seletivo</b> sobre itens nocivos à saúde e ao meio ambiente.</li>
+<li><b>ICMS e ISS continuam iguais</b>: a empresa passa a operar <b>dois sistemas de apuração</b> ao mesmo tempo.</li>
+<li><b>Nota fiscal</b> com os grupos de CBS, IBS e IS preenchidos, incluindo código de situação tributária e classificação tributária de cada item.</li>
+<li><b>Crédito vinculado ao pagamento</b>: o comprador só aproveita o crédito do imposto que foi efetivamente pago, por split payment, pelo fornecedor ou por ele mesmo.</li>
+<li><b>Simples Nacional</b>: começa a opção semestral de recolher CBS e IBS fora do DAS.</li>
+</ol>
+
+<h2 id="aliquotas">4. Alíquotas da CBS</h2>
+<p>A CBS não tem uma alíquota fixa na lei: o <b>TCU calcula</b> a alíquota de referência que mantém a arrecadação de PIS, Cofins e IPI, e o <b>Senado fixa</b> o número por resolução.</p>
+<div class="scroll"><table><tr><th>Etapa</th><th>Situação em dezembro de 2026</th></tr>
+<tr><td>Cálculo do TCU</td><td>Acórdão 2933/2026, de 28/10/2026: <b>11,3468%</b>, arredondado para <b>11,3%</b>. A estimativa anterior era de 9,21%.</td></tr>
+<tr><td>Senado</td><td>Parecer da Comissão de Assuntos Econômicos previsto para 09/12/2026 e prazo em meados de dezembro. Até 02/12 não havia resolução aprovada.</td></tr>
+<tr><td>Sem votação</td><td>O número do TCU vale provisoriamente a partir de 01/01/2027.</td></tr>
+<tr class="hl"><td>Cobrança em 2027 e 2028</td><td>Referência menos 0,1 ponto: <b>CBS de 11,2% + IBS de 0,1% = 11,3%</b></td></tr></table></div>
+<h3>Alíquota por tratamento (base de 11,2%)</h3>
+<div class="scroll"><table><tr><th>Tratamento</th><th>Cálculo</th><th>CBS em 2027</th></tr>
+<tr><td>Padrão</td><td>—</td><td class="num"><b>11,2%</b></td></tr>
+<tr><td>Redução de 30% (profissões regulamentadas)</td><td class="num">11,2 × 0,7</td><td class="num">7,84%</td></tr>
+<tr><td>Redução de 50% (por exemplo, venda de imóveis)</td><td class="num">11,2 × 0,5</td><td class="num">5,6%</td></tr>
+<tr><td>Redução de 60% (saúde, educação, alimentos, insumos agro)</td><td class="num">11,2 × 0,4</td><td class="num">4,48%</td></tr>
+<tr><td>Redução de 70% (por exemplo, locação de imóveis)</td><td class="num">11,2 × 0,3</td><td class="num">3,36%</td></tr>
+<tr><td>Alíquota zero (cesta básica e itens listados)</td><td>—</td><td class="num">0%</td></tr>
+<tr><td>Compras do governo</td><td colspan="2">Redutor de 44,2% calculado pelo TCU</td></tr></table></div>
+<div class="two"><div><h3>Por fora × por dentro</h3>
+<p>PIS e Cofins são calculados "por dentro", dentro do próprio preço. A CBS é "por fora", somada ao preço líquido. <b>11,2% por fora equivalem a cerca de 10,07% por dentro</b> (11,2 ÷ 111,2). Um produto de R$ 1.000 líquido sai por <b>R$ 1.112</b>. Na transição, a base da CBS não inclui ICMS, ISS, IPI e IBS.</p></div>
+<div><h3>Regras próprias</h3><ul>
+<li><b>Combustíveis:</b> cobrança única, valor fixo por litro.</li>
+<li><b>Serviços financeiros, planos de saúde e apostas:</b> alíquotas e bases específicas.</li>
+<li><b>Simples Nacional:</b> a CBS segue dentro do DAS, pelos percentuais da LC 123, salvo opção pelo regime regular.</li></ul></div></div>
+<h3>Lucro Real: quando a CBS pesa menos</h3>
+<div class="scroll"><table><tr><th>Faturamento de R$ 100 mil e compras de R$ 60 mil</th><th>Hoje (9,25%)</th><th>2027 (11,2%)</th></tr>
+<tr><td>Hoje já com crédito sobre todas as compras</td><td class="num">R$ 3.700</td><td class="num">R$ 4.480</td></tr>
+<tr><td>Hoje com crédito sobre só R$ 30 mil (regra restrita de insumos)</td><td class="num">R$ 6.475</td><td class="num">R$ 4.480</td></tr></table></div>
+<h3 id="calculadora">Calculadora: CBS em 2027 × PIS/Cofins hoje</h3>
+<p>Valores mensais. Já vem com o exemplo de uma empresa de serviços; altere os campos.</p>
+<form class="calc" id="calc" onsubmit="return false">
+<div>
+<label>Regime atual<select id="c_reg"><option value="p">Lucro Presumido (PIS/Cofins cumulativos 3,65%)</option><option value="r">Lucro Real (PIS/Cofins não cumulativos 9,25%)</option></select></label>
+<label>Faturamento do mês (R$)<input id="c_fat" type="number" inputmode="decimal" value="100000" step="1000" min="0"></label>
+<label>Tratamento da atividade<select id="c_red"><option value="0">Padrão (sem redução)</option><option value="0.3">Redução de 30% (profissões regulamentadas)</option><option value="0.5">Redução de 50%</option><option value="0.6">Redução de 60% (saúde, educação, alimentos…)</option><option value="0.7">Redução de 70%</option><option value="1">Alíquota zero</option></select></label>
+<label>Compras do mês que gerarão crédito de CBS (R$)<input id="c_comp" type="number" inputmode="decimal" value="10000" step="1000" min="0"></label>
+<label id="c_insL" hidden>Dessas compras, quanto hoje gera crédito de PIS/Cofins (R$)<input id="c_ins" type="number" inputmode="decimal" value="5000" step="1000" min="0"></label>
+<label>Alíquota padrão da CBS em 2027 (%)<input id="c_al" type="number" inputmode="decimal" value="11.2" step="0.1" min="0"></label>
+<button type="button" id="c_reset">Restaurar exemplo</button>
+</div>
+<div class="out" id="c_out" aria-live="polite"></div>
+</form>
+<div class="box"><p><b>Depois de 2027:</b> a referência é recalculada pelo TCU e fixada pelo Senado ao longo da transição. A soma de CBS e IBS no sistema completo é estimada em cerca de 28%, e a lei prevê revisão se passar de 26,5%.</p></div>
+<div class="laws"><a href="https://www12.senado.leg.br/noticias/materias/2026/11/03/senado-deve-receber-calculo-da-cbs-na-proxima-terca-para-definir-aliquota" target="_blank" rel="noopener">Senado Notícias ↗</a><a href="https://legis.senado.leg.br/sdleg-getter/documento/download/b57ec9b4-0745-4ded-a282-7142f05a5428" target="_blank" rel="noopener">Audiência CAE ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+
+<h2 id="credito">5. Não cumulatividade e créditos</h2>
+<p>É a mudança de maior efeito prático. Hoje, PIS e Cofins só dão crédito sobre itens considerados insumos, e o ICMS tem várias restrições. Na CBS e no IBS vale o <b>crédito financeiro</b>: se o imposto foi cobrado na compra, ele vira crédito.</p>
+<div class="two"><div><h3>Gera crédito</h3><ul>
+<li>Mercadorias, matérias-primas e embalagens</li><li>Serviços tomados de outras empresas (contabilidade, marketing, TI, limpeza, vigilância)</li><li>Energia, telecomunicações, aluguéis pagos a contribuintes</li><li>Bens do ativo imobilizado, com crédito integral na aquisição</li><li>Material de uso e consumo da empresa</li></ul></div>
+<div><h3>Não gera crédito</h3><ul>
+<li>Bens e serviços de <b>uso ou consumo pessoal</b> de sócios e empregados (joias, bebidas, obras de arte, itens recreativos, salvo uso na atividade)</li><li>Compras isentas ou não tributadas</li><li>Imposto não pago pelo fornecedor, enquanto não for quitado</li><li>Folha de salários (não tem imposto sobre consumo)</li></ul></div></div>
+<div class="box"><p><b>Saldo credor:</b> quando os créditos superam os débitos, o saldo pode ser compensado nos meses seguintes ou pedido em <b>ressarcimento</b>, com prazos de análise definidos na lei e mais curtos para quem participa de programas de conformidade.</p></div>
+<div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+
+<h2 id="regimes">6. Impacto por regime tributário</h2>
+<h3>Lucro Real</h3>
+<p>Hoje recolhe PIS e Cofins não cumulativos de 9,25%, com créditos restritos. Em 2027 passa à CBS com crédito sobre quase todas as compras. Tendência: <b>neutro ou favorável</b> para indústria e comércio com muitas compras; <b>desfavorável</b> para quem tem pouca compra e muita folha.</p>
+<h3>Lucro Presumido</h3>
+<p>É onde o impacto é maior, principalmente nos serviços. Hoje paga PIS e Cofins <b>cumulativos de 3,65%</b>; em 2027 paga CBS de 11,2%, com crédito, mas empresas de serviço compram pouco.</p>
+<div class="box ex"><p><b>Exemplo:</b> empresa de serviços com faturamento de R$ 100 mil por mês.</p>
+<div class="scroll"><table><tr><th>Situação</th><th>Imposto por mês</th></tr>
+<tr><td>Hoje: PIS e Cofins de 3,65%</td><td class="num">R$ 3.650</td></tr>
+<tr><td>2027: CBS de 11,2%, sem créditos</td><td class="num">R$ 11.200</td></tr>
+<tr><td>2027: CBS de 11,2% com R$ 10 mil de compras com crédito</td><td class="num">R$ 10.080</td></tr>
+<tr><td>2027: profissão regulamentada (redução de 30%)</td><td class="num">R$ 7.840</td></tr>
+<tr><td>2027: saúde ou educação (redução de 60%)</td><td class="num">R$ 4.480</td></tr></table></div></div>
+<p>Atenção: em vendas para outras empresas, o cliente toma o crédito da CBS. O aumento pesa sobretudo quando o cliente é consumidor final.</p>
+<h3>Simples Nacional</h3>
+<ul>
+<li>O DAS continua e já inclui a parcela de CBS e IBS.</li>
+<li>O cliente empresa só aproveita como crédito o valor efetivamente recolhido dentro do DAS, em geral bem menor que no regime regular.</li>
+<li><b>Opção:</b> recolher CBS e IBS fora do DAS, pelo regime regular, e dar crédito integral ao cliente. A escolha é semestral; o prazo para o 2º semestre de 2027 deve ser em abril de 2027.</li>
+<li>Para quem vende ao consumidor final, ficar no DAS completo costuma ser melhor. Para quem vende a outras empresas, vale simular.</li>
+</ul>
+<div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">LC 123/2006 ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+
+<h2 id="reducoes">7. Reduções, benefícios e regimes específicos</h2>
+<div class="scroll"><table><tr><th>Tratamento</th><th>Principais casos</th></tr>
+<tr><td class="num"><b>Alíquota zero</b></td><td>Cesta Básica Nacional de Alimentos, medicamentos e dispositivos médicos listados, hortícolas, frutas e ovos, transporte público coletivo urbano, ensino superior no ProUni, automóveis para pessoas com deficiência e taxistas</td></tr>
+<tr><td class="num"><b>Redução de 60%</b></td><td>Educação, saúde, dispositivos médicos e de acessibilidade, alimentos para consumo humano, higiene pessoal e limpeza de consumo popular, produtos e insumos agropecuários, produções artísticas e culturais, segurança nacional</td></tr>
+<tr><td class="num"><b>Redução de 30%</b></td><td>Profissões intelectuais regulamentadas: advogados, contadores, administradores, economistas, engenheiros, arquitetos, entre outras</td></tr>
+<tr><td class="num"><b>Cashback</b></td><td>Devolução de parte da CBS e do IBS a famílias de baixa renda inscritas no CadÚnico, com percentuais maiores em gás de cozinha, energia, água e esgoto</td></tr>
+<tr><td class="num"><b>Produtor rural</b></td><td>Pessoa física com receita anual até R$ 3,6 milhões pode não ser contribuinte; o comprador fica com crédito presumido</td></tr></table></div>
+<h3>Regimes específicos</h3>
+<p>Alguns setores têm regras próprias de base e alíquota: <b>combustíveis</b> (cobrança monofásica, uma única vez na cadeia), <b>serviços financeiros</b>, <b>planos de saúde</b>, <b>bens imóveis</b> (redução de cerca de 50% na venda e 70% na locação), <b>cooperativas</b>, <b>bares, restaurantes, hotelaria e agências de turismo</b>, <b>concursos de prognósticos</b> e <b>sociedades anônimas do futebol</b>.</p>
+<div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+
+<h2 id="seletivo">8. Imposto Seletivo</h2>
+<p>Tributo extra, cobrado <b>uma única vez</b>, sobre bens e serviços prejudiciais à saúde ou ao meio ambiente. Começa em 2027. As alíquotas de cada item são fixadas por lei ordinária.</p>
+<div class="two"><ul><li>Veículos, embarcações e aeronaves</li><li>Produtos fumígenos (cigarros e similares)</li><li>Bebidas alcoólicas</li></ul><ul><li>Bebidas açucaradas</li><li>Bens minerais extraídos (alíquota máxima de 0,25%)</li><li>Concursos de prognósticos e apostas</li></ul></div>
+<p>Não incide sobre exportações, exceto na extração mineral, nem sobre energia elétrica e telecomunicações. Compõe a base da CBS e do IBS.</p>
+
+<h2 id="icms">9. ICMS e ISS na transição</h2>
+<div class="two"><div><h3>Continua igual (2027 e 2028)</h3><ul>
+<li>Apuração pela <b>conta gráfica</b>: débitos das saídas menos créditos das entradas, com transporte do saldo credor.</li>
+<li><b>EFD ICMS/IPI (SPED Fiscal)</b> mensal; o bloco do IPI segue para os produtos que ainda pagam IPI.</li>
+<li>Obrigações estaduais (GIA, DeSTDA, GIA-ST) onde ainda existirem.</li>
+<li>Substituição tributária, DIFAL e benefícios fiscais; o ISS segue as regras de cada município.</li></ul></div>
+<div><h3>O que muda</h3><ul>
+<li>CBS e IBS são apurados em <b>sistema separado</b>, fora da conta gráfica.</li>
+<li>CBS e IBS <b>não entram na base</b> do ICMS e do ISS.</li>
+<li>De 2029 a 2032: mesma apuração, com alíquotas e benefícios reduzidos a 90%, 80%, 70% e 60%.</li>
+<li>Benefícios de ICMS onerosos têm compensação por um fundo federal até 2032.</li></ul></div></div>
+<div class="box warn"><p><b>Saldo credor de ICMS:</b> o que existir no fim de 2032, depois de homologado pelo estado, poderá ser compensado com o IBS ou ressarcido em até 240 parcelas mensais. Mantenha o saldo conciliado e documentado desde já.</p></div>
+
+<h2 id="ipi">10. IPI e Zona Franca de Manaus</h2>
+<p>A partir de 2027 o IPI tem <b>alíquota zero</b> para quase tudo. Ele continua apenas para produtos com <b>fabricação incentivada na Zona Franca de Manaus</b>, para preservar a vantagem competitiva da região até 2073. Quem fabrica esses itens fora da ZFM continua pagando IPI; quem produz lá segue isento.</p>
+<ul>
+<li>Critério legal: produto fabricado na ZFM em 2024 ou com projeto aprovado pela Suframa. A lista de NCMs é definida por decreto.</li>
+<li>Exemplos típicos: televisores, monitores, celulares, ar-condicionado, micro-ondas, motocicletas, bicicletas, relógios, lâminas de barbear e canetas.</li>
+<li>Vendas para a ZFM têm crédito presumido de CBS e IBS para o comprador e tratamento favorecido.</li>
+</ul>
+<div class="box"><p><b>Exemplo, NCM 7314.41.00</b> (telas, grades e redes de aço galvanizadas): IPI de 9,75% hoje. A tendência é alíquota zero em 2027, porque não é produto típico da ZFM. Confirme no decreto com a lista oficial.</p></div>
+<div class="laws"><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/documentos-e-arquivos/tipi.docx/@@download/file" target="_blank" rel="noopener">TIPI (Receita) ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+
+<h2 id="split">11. Split payment</h2>
+<p>No momento do pagamento de uma compra, o banco ou a instituição de pagamento <b>separa automaticamente a CBS e o IBS</b> e envia direto ao governo. O fornecedor recebe o valor líquido.</p>
+<div class="scroll"><table><tr><th>Compra de R$ 1.000 + R$ 113 de CBS/IBS (2027)</th><th>Hoje</th><th>Com split payment</th></tr>
+<tr><td>Fornecedor recebe</td><td class="num">R$ 1.113</td><td class="num"><b>R$ 1.000</b></td></tr>
+<tr><td>Governo recebe</td><td>Depois, se o fornecedor recolher</td><td><b>R$ 113 na hora</b></td></tr>
+<tr><td>Crédito do comprador</td><td>Depende do fornecedor</td><td><b>Liberado rapidamente</b></td></tr></table></div>
+<p style="font-size:14px;color:var(--mute)">CBS de 11,2% + IBS de 0,1%. No sistema completo, em 2033, a soma estimada é de cerca de 28%.</p>
+<div class="two"><div><h3>Passo a passo</h3><ol>
+<li>O fornecedor emite a nota com CBS e IBS destacados.</li><li>Boleto, PIX ou cartão ficam vinculados à nota.</li><li>O banco consulta o sistema da Receita e do Comitê Gestor.</li><li>O imposto vai ao governo e o restante ao fornecedor.</li><li>O débito é quitado e o crédito do comprador é liberado.</li></ol></div>
+<div><h3>Modalidades e efeitos</h3><ul>
+<li><b>Padrão:</b> consulta nota a nota; é o principal entre empresas.</li><li><b>Simplificado:</b> opcional no varejo; percentual fixo com acerto posterior.</li><li><b>Dinheiro</b> e meios não integrados: recolhimento normal.</li><li><b>Fornecedor:</b> perde o giro do imposto e precisa replanejar o caixa.</li><li>Implantação <b>gradual</b>, com datas definidas em regulamento.</li></ul></div></div>
+
+<h2 id="garantir">12. Como garantir o crédito nas compras</h2>
+<p>O crédito do comprador só é liberado quando o imposto do fornecedor foi <b>efetivamente pago</b>.</p>
+<div class="scroll"><table><tr><th>Forma de quitação</th><th>Efeito no seu crédito</th></tr>
+<tr><td>Split payment</td><td>Disponível quase automaticamente.</td></tr>
+<tr><td>Pagamento pelo fornecedor</td><td>Aparece depois que ele recolher na apuração.</td></tr>
+<tr><td>Recolhimento pelo comprador</td><td>Você paga a CBS e o IBS da nota e repassa ao fornecedor o valor líquido. É a forma mais segura.</td></tr>
+<tr><td>Fornecedor do Simples</td><td>Limitado ao valor recolhido dentro do DAS.</td></tr></table></div>
+<div class="two"><div><h3>Onde conferir</h3><ul>
+<li><b>Apuração assistida</b> da CBS (Receita) e do IBS (Comitê Gestor).</li><li>Cada nota de entrada aparece como crédito <b>liberado</b> ou <b>pendente</b>, pela chave de acesso.</li><li>Pendentes são liberados quando o fornecedor pagar.</li></ul></div>
+<div><h3>Rotina mensal</h3><ul>
+<li>Conferir campos de CBS e IBS, NCM e classificação de cada nota.</li><li>Acompanhar pendências por fornecedor.</li><li>Cobrar ou substituir fornecedores recorrentes em atraso.</li><li>Considerar o crédito efetivo ao comparar preços.</li></ul></div></div>
+<div class="box"><p><b>Recolhimento pelo comprador é condição comercial?</b> Não apenas. É uma <b>faculdade prevista na LC 214/2025</b> quando o pagamento não passa pelo split payment e não depende de autorização do fornecedor. Mesmo assim, convém combinar antes por causa do caixa do fornecedor, de boletos emitidos pelo valor cheio, de duplicatas descontadas em banco e da conciliação dos dois lados.</p>
+<p><b>Cláusula sugerida:</b> <i>"O comprador poderá recolher diretamente a CBS e o IBS incidentes, deduzindo o valor do pagamento ao fornecedor, conforme a LC 214/2025."</i></p></div>
+
+<h2 id="comercio">13. Exportação e importação</h2>
+<div class="two"><div><h3>Exportação</h3><ul>
+<li>Bens e serviços exportados são <b>imunes</b> à CBS e ao IBS.</li><li>O exportador <b>mantém os créditos</b> das compras e pode pedir ressarcimento.</li><li>Há regimes de suspensão para compras destinadas à exportação e para drawback.</li></ul></div>
+<div><h3>Importação</h3><ul>
+<li>CBS e IBS incidem na importação de bens e serviços, com a mesma alíquota do produto nacional.</li><li>O importador contribuinte toma crédito do que pagou.</li><li>Serviços contratados do exterior também são tributados, inclusive plataformas digitais.</li></ul></div></div>
+
+<h2 id="nfe">14. Nota fiscal e obrigações</h2>
+<ul>
+<li><b>NF-e, NFC-e, CT-e e NFS-e</b> com grupos próprios de CBS, IBS e IS, código de situação tributária e código de classificação tributária por item.</li>
+<li><b>NFS-e padrão nacional</b> para serviços, integrada ao novo sistema.</li>
+<li><b>Apuração assistida:</b> a Receita e o Comitê Gestor montam a apuração a partir dos documentos fiscais; a empresa revisa e confirma.</li>
+<li>Durante a transição continuam as obrigações atuais: <b>EFD ICMS/IPI</b>, ECD, ECF e as declarações municipais do ISS.</li>
+</ul>
+<div class="box warn"><p>Erros de cadastro, como NCM, código de serviço ou classificação errados, passam a afetar o crédito do cliente. Revise o cadastro de produtos e serviços antes de 2027.</p></div>
+<div class="laws"><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener">Portal SPED ↗</a></div>
+
+<h2 id="contratos">15. Preços e contratos</h2>
+<ul>
+<li><b>Preço por fora:</b> a CBS e o IBS são somados ao preço, como um IVA. Defina se suas tabelas mostram preço líquido ou com imposto.</li>
+<li><b>Margem:</b> recalcule considerando o fim do PIS/Cofins embutido, o IPI zerado e os créditos novos.</li>
+<li><b>Contratos longos:</b> verifique cláusulas de reequilíbrio e de repasse de tributos; a lei prevê revisão para restabelecer o equilíbrio em contratos afetados pela mudança.</li>
+<li><b>Fornecedores:</b> compare o custo líquido, descontado o crédito. Um preço menor de fornecedor do Simples pode sair mais caro.</li>
+<li><b>Caixa:</b> com o split payment, o imposto sai no recebimento, não no mês seguinte.</li>
+</ul>
+
+<h2 id="faq">16. Perguntas frequentes</h2>
+<details><summary>O ICMS continua sendo apurado pela conta gráfica e pelo SPED?</summary><p>Sim. Em 2027 e 2028 nada muda no ICMS. De 2029 a 2032 a apuração é a mesma, com alíquotas reduzidas. A CBS e o IBS ficam em sistema separado.</p></details>
+<details><summary>Como sei se o fornecedor recolheu a CBS e o IBS?</summary><p>Pela apuração assistida da Receita e do Comitê Gestor, que mostra cada nota de entrada com o crédito liberado ou pendente. Não é preciso pedir comprovante ao fornecedor.</p></details>
+<details><summary>Posso reter e recolher o imposto do fornecedor?</summary><p>Sim, quando o pagamento não passa pelo split payment. É uma faculdade da lei; o valor é descontado do pagamento ao fornecedor. Combine antes e coloque no contrato.</p></details>
+<details><summary>Quais produtos continuam com IPI?</summary><p>Só os que têm fabricação incentivada na Zona Franca de Manaus, conforme lista por NCM definida em decreto. Os demais ficam com alíquota zero.</p></details>
+<details><summary>Empresa do Simples vai pagar mais?</summary><p>O DAS não muda. A diferença aparece para quem vende a outras empresas, porque o cliente aproveita menos crédito. Nesses casos vale simular a opção pelo regime regular de CBS e IBS.</p></details>
+<details><summary>O que fazer com o saldo credor de ICMS?</summary><p>Mantê-lo conciliado. O saldo existente no fim de 2032 poderá ser compensado com o IBS ou ressarcido em até 240 parcelas, depois de homologado pelo estado.</p></details>
+
+<h2 id="glossario">17. Glossário</h2>
+<dl>
+<dt>IVA dual</dt><dd>Imposto sobre valor agregado dividido em dois: CBS federal e IBS subnacional.</dd>
+<dt>Alíquota de referência</dt><dd>Alíquota fixada pelo Senado para manter a arrecadação; cada ente pode adotar outra para o IBS.</dd>
+<dt>Crédito financeiro</dt><dd>Todo imposto pago nas compras vira crédito, salvo exceções expressas.</dd>
+<dt>Apuração assistida</dt><dd>Apuração montada pelo fisco com base nos documentos fiscais, revisada pela empresa.</dd>
+<dt>Split payment</dt><dd>Separação automática do imposto no pagamento.</dd>
+<dt>Comitê Gestor</dt><dd>Órgão de estados e municípios que administra o IBS.</dd>
+<dt>Cashback</dt><dd>Devolução de imposto a famílias de baixa renda.</dd>
+<dt>Monofásico</dt><dd>Imposto cobrado uma única vez na cadeia, como nos combustíveis.</dd>
+</dl>
+
+<h2 id="legislacao">18. Legislação</h2>
+<div class="scroll"><table><tr><th>Norma</th><th>O que trata</th></tr>
+<tr><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener"><b>EC 132/2023</b> ↗</a></td><td>Emenda da Reforma Tributária: cria CBS, IBS e IS e o cronograma de 2026 a 2033</td></tr>
+<tr><td><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener"><b>LC 214/2025</b> ↗</a></td><td>Regulamenta IBS, CBS e IS: alíquotas, reduções, créditos, split payment, recolhimento pelo adquirente, IPI e ZFM, Simples, regimes específicos</td></tr>
+<tr><td><a href="https://legis.senado.leg.br/sdleg-getter/documento/download/b57ec9b4-0745-4ded-a282-7142f05a5428" target="_blank" rel="noopener"><b>Acórdão TCU 2933/2026 (CAE)</b> ↗</a></td><td>Cálculo da alíquota de referência da CBS para 2027: 11,3%</td></tr>
+<tr><td><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener"><b>LC 123/2006</b> ↗</a></td><td>Simples Nacional</td></tr>
+<tr><td><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/documentos-e-arquivos/tipi.docx/@@download/file" target="_blank" rel="noopener"><b>TIPI</b> ↗</a></td><td>Tabela de alíquotas do IPI por NCM</td></tr>
+<tr><td><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener"><b>Portal SPED</b> ↗</a></td><td>EFD ICMS/IPI, ECD, ECF e leiautes de documentos fiscais</td></tr></table></div>
+<p style="font-size:14px;color:var(--mute)">Leis complementares posteriores, resoluções do Senado, decretos e atos do Comitê Gestor completam a regulamentação. Confira sempre a redação vigente.</p>
+
+<h2 id="checklist">19. Checklist para 2027</h2>
+<p style="font-size:14px;color:var(--mute)">Marque o que já foi feito. As marcações ficam salvas só neste navegador.</p>
+<ul class="chk" id="chk"></ul>
+
+<div class="box"><p><b>Em uma frase:</b> 2027 é o ano em que a reforma começa a pesar no caixa. Acaba o PIS/Cofins e entra a CBS, enquanto ICMS e ISS continuam até 2028. Prestadores de serviço do Lucro Presumido e empresas do Simples que vendem a outras empresas são os que mais precisam se planejar.</p></div>
+</main></div></div>
+
+<footer class="band"><div class="wrap">Material geral e didático, preparado em dezembro de 2026. Alíquotas definitivas, prazos, listas de NCM e regulamentos dependem de atos do Senado, da Receita Federal e do Comitê Gestor do IBS, e podem mudar. Confirme sempre com seu contador antes de tomar decisões.</div></footer>
+
+<script>
+{
+const R=[[2026,100,0,6,"Teste: CBS 0,9% e IBS 0,1%"],[2027,62,38,3,"CBS de 11,2%; PIS/Cofins extintos"],[2028,62,38,3,"Igual a 2027"],[2029,56,44,0,"ICMS e ISS a 90%"],[2030,50,50,0,"ICMS e ISS a 80%"],[2031,43,57,0,"ICMS e ISS a 70%"],[2032,37,63,0,"ICMS e ISS a 60%"],[2033,0,100,0,"Sistema novo completo"]];
+document.getElementById('ruler').innerHTML=R.map(([y,o,n,t,txt])=>`<div class="yr${y===2027?' now':''}"><b>${y}</b><span class="bar"><i class="o" style="width:${o}%"></i><i class="n" style="width:${n}%"></i><i class="t" style="width:${t}%"></i></span><small>${txt}</small></div>`).join('');
+
+const $=id=>document.getElementById(id),n=id=>Math.max(+$(id).value||0,0);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pc=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
+const box=(l,v,c='')=>`<div class="${c}"><small>${l}</small><strong>${v}</strong></div>`;
+function calc(){
+ const reg=$('c_reg').value,f=n('c_fat'),red=+$('c_red').value,comp=n('c_comp'),al=n('c_al')/100,ins=Math.min(n('c_ins'),comp);
+ $('c_insL').hidden=reg!=='r';
+ const hoje=reg==='p'?f*.0365:Math.max((f-ins)*.0925,0);
+ const ef=al*(1-red),deb=f*ef,cred=comp*al,cbs=Math.max(deb-cred,0),saldo=Math.max(cred-deb,0),d=cbs-hoje;
+ $('c_out').innerHTML=box('Hoje: PIS e Cofins',brl(hoje))+box('2027: CBS a pagar ('+pc(ef*100)+')',brl(cbs))+box('Débito de CBS',brl(deb))+box('Crédito sobre compras',brl(cred))+
+ box(d>=0?'Aumento por mês':'Redução por mês',brl(Math.abs(d)),'big')+box('Variação',hoje?pc(d/hoje*100):'—')+box(d>=0?'Aumento por ano':'Redução por ano',brl(Math.abs(d)*12))+
+ `<p>${saldo?'Os créditos superam o débito: saldo credor de '+brl(saldo)+' para compensar ou pedir ressarcimento. ':''}Preço: R$ 1.000 líquido sai por ${brl(1000*(1+ef))} com a CBS (equivale a ${pc(ef/(1+ef)*100)} por dentro). Simulação simplificada: crédito calculado com a alíquota padrão e fornecedores no regime regular (compras do Simples geram menos crédito); não inclui IBS de 0,1%, ICMS, ISS nem regimes específicos. No Simples Nacional a CBS segue dentro do DAS.</p>`;
+}
+['c_reg','c_fat','c_red','c_comp','c_ins','c_al'].forEach(id=>$(id).addEventListener('input',calc));
+$('c_reset').addEventListener('click',()=>{$('calc').reset();calc()});
+calc();
+document.querySelectorAll('main h2').forEach(h=>{const m=h.firstChild&&h.firstChild.nodeType===3&&h.firstChild.nodeValue.match(/^(\d+)\.\s*/);if(m){h.firstChild.nodeValue=h.firstChild.nodeValue.slice(m[0].length);const sp=document.createElement('span');sp.className='n';sp.textContent=m[1];h.prepend(sp)}});
+const prog=$('prog'),links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const onScroll=()=>{const d=document.documentElement,mx=d.scrollHeight-d.clientHeight;prog.style.width=(mx>0?d.scrollTop/mx*100:0)+'%';let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<140)cur=sc}links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on&&getComputedStyle(a.parentNode).display==='flex')a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const C=["Simular a carga de CBS (11,2%) em comparação com o PIS e a Cofins de hoje","Acompanhar a resolução do Senado sobre a alíquota da CBS","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Conciliar o saldo credor de ICMS","Simples: avaliar a opção por CBS e IBS fora do DAS","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
+let st={};try{st=JSON.parse(localStorage.getItem('guia27chk')||'{}')}catch(e){}
+const ul=document.getElementById('chk');
+ul.innerHTML=C.map((c,i)=>`<li><label><input type="checkbox" id="g${i}" ${st[i]?'checked':''}><span>${c}</span></label></li>`).join('');
+ul.addEventListener('change',e=>{st[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('guia27chk',JSON.stringify(st))}catch(err){}});
+}
+</script>
+
+</body>
+</html>
