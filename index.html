@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="description" content="Guia da Reforma Tributária 2027: CBS, IBS, transição, créditos, ICMS, IPI, split payment e calculadora.">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reforma 2027">
 <title>Guia Reforma Tributária 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +52,9 @@ header{background:var(--hero);color:#b8c2d6;padding-block:clamp(48px,7vw,96px) c
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#a7f3d0;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.3);padding:5px 12px;border-radius:999px;margin-bottom:20px}
 .tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399}
 header p{max-width:62ch;font-size:18px;margin-top:18px}
+.alert{display:flex;gap:12px;align-items:flex-start;margin-top:28px;max-width:760px;background:rgba(245,158,11,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.5;text-decoration:none}
+.alert b{color:#fff}
+.alert:hover{border-color:#fbbf24}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:36px}
 .figs div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
 .figs b{display:block;font:800 34px/1.1 "Plus Jakarta Sans",sans-serif;color:#fff;white-space:nowrap;letter-spacing:-.03em}
@@ -123,17 +135,31 @@ dt{font-weight:600}dd{margin:0;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;color:var(--mute);background:var(--soft)}
 @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:sticky;top:56px;z-index:10;padding:10px 0;margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;max-height:none;scrollbar-width:none}.toc b{display:none}.toc a{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 14px;margin:0}.toc a:before{display:none}h2{margin-top:52px}html{scroll-padding-top:120px}}
 @media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.yr{grid-template-columns:44px minmax(0,1fr)}.yr small{grid-column:2}table{font-size:13px}th,td{padding:8px 10px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}.top .go{display:none}}
+@media(max-width:640px){.inst{padding:7px 12px;font-size:13px}.two{grid-template-columns:minmax(0,1fr)}.yr{grid-template-columns:44px minmax(0,1fr)}.yr small{grid-column:2}table{font-size:13px}th,td{padding:8px 10px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}.top .go{display:none}}
+
+.inst{font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;gap:8px;color:var(--accink);background:var(--accsoft);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.inst:hover{border-color:var(--acc)}
+.top .acts{display:flex;gap:8px;align-items:center}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,8,15,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.sheet>div{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5)}
+.sheet h3{margin:0 0 6px;font-size:20px}
+.sheet ol{margin:12px 0 16px;padding-left:22px}
+.sheet li{margin:8px 0}
+.sheet .row{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.sheet .row img{width:48px;height:48px;border-radius:12px}
+.sheet button{font:600 15px Inter,sans-serif;width:100%;padding:12px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+@media(display-mode:standalone){.inst{display:none!important}}
 </style>
 </head>
 <body>
 
 
-<div class="top band"><div class="wrap"><a class="brand" href="#"><i>%</i>Reforma Tributária 2027</a><a class="go" href="#calculadora">Abrir calculadora</a></div><div class="prog" id="prog"></div></div>
+<div class="top band"><div class="wrap"><a class="brand" href="#"><i>%</i>Reforma Tributária 2027</a><span class="acts"><button class="inst" id="inst" type="button">📲 Instalar app</button><a class="go" href="#calculadora">Abrir calculadora</a></span></div><div class="prog" id="prog"></div></div>
 <header class="band"><div class="wrap">
 <span class="tag">Atualizado em dezembro de 2026</span>
 <h1>Reforma Tributária: guia de 2027</h1>
 <p>Em 2027 PIS e Cofins acabam e a CBS entra para valer; o IPI vai a zero para quase tudo e começa o Imposto Seletivo. ICMS e ISS continuam como hoje até 2028 e são reduzidos até sumir em 2033. Este guia explica o que muda, quem sente mais e o que fazer, com a base legal de cada ponto.</p>
+<a class="alert" href="#virada"><span>⏳</span><span><b>Prazo em 31/12/2026:</b> inventário do estoque, registro dos créditos de PIS e Cofins na EFD-Contribuições e plano para o saldo de IPI. Veja a seção 4 →</span></a>
 <div class="figs">
 <div><b>5 → 3</b><span>tributos sobre consumo viram CBS, IBS e Imposto Seletivo</span></div>
 <div><b>11,2%</b><span>CBS cobrada em 2027 (referência de 11,3% calculada pelo TCU)</span></div>
@@ -149,7 +175,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 
 <div class="band"><div class="wrap layout">
 <nav class="toc" aria-label="Índice"><b>Neste guia</b>
-<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
+<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#virada">Virada de 31/12/2026</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
 </nav>
 <main>
 
@@ -186,7 +212,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 
 <h2 id="2027">3. O que muda em 2027</h2>
 <ol>
-<li><b>PIS e Cofins acabam</b> e entra a <b>CBS</b>: <b>11,2%</b> em 2027 e 2028 (referência de 11,3% calculada pelo TCU, menos 0,1 ponto), sujeita à resolução do Senado. Detalhes na seção 4.</li>
+<li><b>PIS e Cofins acabam</b> e entra a <b>CBS</b>: <b>11,2%</b> em 2027 e 2028 (referência de 11,3% calculada pelo TCU, menos 0,1 ponto), sujeita à resolução do Senado. Detalhes na seção 5.</li>
 <li><b>IPI com alíquota zero</b> para quase todos os produtos, exceto os ligados à Zona Franca de Manaus.</li>
 <li><b>Começa o Imposto Seletivo</b> sobre itens nocivos à saúde e ao meio ambiente.</li>
 <li><b>ICMS e ISS continuam iguais</b>: a empresa passa a operar <b>dois sistemas de apuração</b> ao mesmo tempo.</li>
@@ -195,7 +221,62 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <li><b>Simples Nacional</b>: começa a opção semestral de recolher CBS e IBS fora do DAS.</li>
 </ol>
 
-<h2 id="aliquotas">4. Alíquotas da CBS</h2>
+<h2 id="virada">4. Virada de 31/12/2026: créditos de transição</h2>
+<p>Em 31/12/2026 PIS e Cofins deixam de existir e, no dia seguinte, o IPI vai a zero para quase tudo. Três pontos valem dinheiro e dependem do que a empresa fizer <b>até o fechamento de 2026</b>.</p>
+<div class="scroll"><table><tr><th>Item</th><th>O que acontece</th><th>Pode usar contra</th><th>Prazo-chave</th></tr>
+<tr><td><b>Saldo credor de PIS e Cofins</b></td><td>Continua válido se estiver apurado e registrado</td><td>CBS; ressarcimento ou outros tributos federais só se a regra antiga já permitia</td><td class="num">Registro até 31/12/2026</td></tr>
+<tr class="hl"><td><b>Crédito presumido sobre estoque</b></td><td>9,25% sobre bens em estoque que não geraram crédito de PIS e Cofins</td><td>Só CBS, em 12 parcelas</td><td class="num">Apurar até 30/06/2027</td></tr>
+<tr><td><b>Saldo credor de IPI</b></td><td>Sem regra própria na LC 214; segue a lei do IPI</td><td>Ressarcimento ou compensação com tributos federais</td><td class="num">5 anos da origem</td></tr></table></div>
+
+<h3>Saldo credor de PIS e Cofins</h3>
+<ul>
+<li><b>Condição:</b> o crédito precisa estar apurado e <b>registrado na EFD-Contribuições até 31/12/2026</b>. Créditos não escriturados correm o risco de não poder ser usados depois.</li>
+<li><b>Uso principal:</b> compensar a <b>CBS</b> a partir de 2027. A lei dá <b>preferência</b> aos créditos antigos: eles são consumidos antes dos créditos próprios de CBS.</li>
+<li><b>Ressarcimento em dinheiro ou compensação com outros tributos federais:</b> continuam possíveis apenas para créditos que já tinham esse direito pela legislação antiga, como os vinculados a exportação ou a vendas com alíquota zero, suspensão ou isenção. Créditos que só podiam abater o próprio PIS e Cofins ficam restritos à CBS.</li>
+<li><b>Prazo:</b> 5 anos contados da origem de cada crédito. Use em ordem cronológica, dos mais antigos para os mais novos.</li>
+<li><b>Ativo imobilizado:</b> créditos apropriados em parcelas, como depreciação ou quotas mensais, seguem sendo aproveitados após 2027 como crédito contra a CBS.</li>
+<li><b>Devoluções:</b> devolução em 2027 de venda feita em 2026 gera crédito só contra a CBS.</li>
+<li><b>Atenção:</b> o regulamento da CBS (Decreto 12.955/2026) trata do procedimento e pode exigir pedido prévio para compensar; a exigência é discutida por não constar da LC 214.</li>
+</ul>
+<div class="box"><p><b>Oportunidade:</b> revise os últimos 5 anos em busca de créditos extemporâneos não aproveitados (insumos, energia, fretes, aluguéis, ativo) e retifique a EFD-Contribuições <b>antes de 31/12/2026</b>.</p></div>
+
+<h3>Crédito presumido de CBS sobre o estoque (art. 381 da LC 214)</h3>
+<ul>
+<li><b>Quem pode:</b> empresa no regime regular da CBS em 2027 (Lucro Real ou Presumido; não se aplica a quem fica no Simples).</li>
+<li><b>Sobre quais bens:</b> bens materiais em estoque na virada para 1º/01/2027 que <b>não geraram crédito</b> de PIS e Cofins: comprados no regime cumulativo (Lucro Presumido), sujeitos a cobrança monofásica, substituição tributária ou crédito restrito.</li>
+<li><b>Valor:</b> <b>9,25%</b> sobre o valor do estoque, conforme o § 3º do art. 381.</li>
+<li><b>Prazo:</b> apurar e apropriar até <b>30/06/2027</b>; usar em <b>12 parcelas mensais</b> iguais, a partir do mês seguinte.</li>
+<li><b>Uso:</b> só para abater a CBS, sem ressarcimento em dinheiro.</li>
+<li><b>Comprovação:</b> inventário e valoração do estoque na virada do ano, conforme o regulamento (Decreto 12.955/2026, arts. 605 a 613). O crédito é opcional, não automático.</li>
+</ul>
+<div class="box ex"><p><b>Exemplo:</b> comércio do Lucro Presumido com <b>R$ 500 mil</b> em estoque em 31/12/2026.</p>
+<div class="scroll"><table><tr><th>Cálculo</th><th>Valor</th></tr>
+<tr><td>Crédito presumido: R$ 500.000 × 9,25%</td><td class="num"><b>R$ 46.250</b></td></tr>
+<tr><td>Parcela mensal (12 meses)</td><td class="num">R$ 3.854</td></tr></table></div>
+<p>Sem inventário confiável na virada, esse valor pode ser perdido ou questionado.</p></div>
+
+<h3>Saldo credor de IPI</h3>
+<ul>
+<li>A LC 214 <b>não criou regra de transição</b> para o IPI. O saldo continua regido pela legislação do IPI, em especial o <b>art. 11 da Lei 9.779/1999</b>.</li>
+<li>Com a alíquota zero em 2027, as saídas deixam de gerar débito e o saldo não será mais consumido. O caminho é <b>pedir ressarcimento</b> ou <b>compensar com outros tributos federais</b> (PER/DCOMP), sobre o saldo de cada trimestre.</li>
+<li>O mesmo art. 11 garante a <b>manutenção do crédito</b> de insumos usados em produtos com alíquota zero.</li>
+<li>Prazo de 5 anos da origem. Não deixe para depois: planeje os pedidos já no fechamento de 2026 e no 1º trimestre de 2027.</li>
+<li>Produtos que continuam com IPI, ligados à Zona Franca de Manaus, seguem apurando normalmente.</li>
+</ul>
+
+<h3>Checklist do fechamento de 2026</h3>
+<ol>
+<li>Fazer o <b>inventário físico e valorado</b> do estoque em 31/12/2026, separado por origem: compras no regime cumulativo, monofásico, substituição tributária e crédito restrito.</li>
+<li>Conciliar e <b>escriturar todos os créditos de PIS e Cofins</b> na EFD-Contribuições, incluindo extemporâneos dos últimos 5 anos.</li>
+<li>Separar os créditos que admitem ressarcimento dos que só servirão contra a CBS.</li>
+<li>Apurar o <b>saldo credor de IPI</b> e preparar os pedidos de ressarcimento ou compensação.</li>
+<li>Parametrizar o sistema para usar os créditos antigos <b>antes</b> dos créditos de CBS, em ordem cronológica.</li>
+<li>Mapear vendas de 2026 com risco de devolução em 2027.</li>
+<li>Guardar notas, inventário e memórias de cálculo por pelo menos 5 anos.</li>
+</ol>
+<div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025, arts. 378 a 382 ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/l9779.htm" target="_blank" rel="noopener">Lei 9.779/1999, art. 11 ↗</a></div>
+
+<h2 id="aliquotas">5. Alíquotas da CBS</h2>
 <p>A CBS não tem uma alíquota fixa na lei: o <b>TCU calcula</b> a alíquota de referência que mantém a arrecadação de PIS, Cofins e IPI, e o <b>Senado fixa</b> o número por resolução.</p>
 <div class="scroll"><table><tr><th>Etapa</th><th>Situação em dezembro de 2026</th></tr>
 <tr><td>Cálculo do TCU</td><td>Acórdão 2933/2026, de 28/10/2026: <b>11,3468%</b>, arredondado para <b>11,3%</b>. A estimativa anterior era de 9,21%.</td></tr>
@@ -238,7 +319,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box"><p><b>Depois de 2027:</b> a referência é recalculada pelo TCU e fixada pelo Senado ao longo da transição. A soma de CBS e IBS no sistema completo é estimada em cerca de 28%, e a lei prevê revisão se passar de 26,5%.</p></div>
 <div class="laws"><a href="https://www12.senado.leg.br/noticias/materias/2026/11/03/senado-deve-receber-calculo-da-cbs-na-proxima-terca-para-definir-aliquota" target="_blank" rel="noopener">Senado Notícias ↗</a><a href="https://legis.senado.leg.br/sdleg-getter/documento/download/b57ec9b4-0745-4ded-a282-7142f05a5428" target="_blank" rel="noopener">Audiência CAE ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="credito">5. Não cumulatividade e créditos</h2>
+<h2 id="credito">6. Não cumulatividade e créditos</h2>
 <p>É a mudança de maior efeito prático. Hoje, PIS e Cofins só dão crédito sobre itens considerados insumos, e o ICMS tem várias restrições. Na CBS e no IBS vale o <b>crédito financeiro</b>: se o imposto foi cobrado na compra, ele vira crédito.</p>
 <div class="two"><div><h3>Gera crédito</h3><ul>
 <li>Mercadorias, matérias-primas e embalagens</li><li>Serviços tomados de outras empresas (contabilidade, marketing, TI, limpeza, vigilância)</li><li>Energia, telecomunicações, aluguéis pagos a contribuintes</li><li>Bens do ativo imobilizado, com crédito integral na aquisição</li><li>Material de uso e consumo da empresa</li></ul></div>
@@ -247,7 +328,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box"><p><b>Saldo credor:</b> quando os créditos superam os débitos, o saldo pode ser compensado nos meses seguintes ou pedido em <b>ressarcimento</b>, com prazos de análise definidos na lei e mais curtos para quem participa de programas de conformidade.</p></div>
 <div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="regimes">6. Impacto por regime tributário</h2>
+<h2 id="regimes">7. Impacto por regime tributário</h2>
 <h3>Lucro Real</h3>
 <p>Hoje recolhe PIS e Cofins não cumulativos de 9,25%, com créditos restritos. Em 2027 passa à CBS com crédito sobre quase todas as compras. Tendência: <b>neutro ou favorável</b> para indústria e comércio com muitas compras; <b>desfavorável</b> para quem tem pouca compra e muita folha.</p>
 <h3>Lucro Presumido</h3>
@@ -269,7 +350,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 </ul>
 <div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">LC 123/2006 ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="reducoes">7. Reduções, benefícios e regimes específicos</h2>
+<h2 id="reducoes">8. Reduções, benefícios e regimes específicos</h2>
 <div class="scroll"><table><tr><th>Tratamento</th><th>Principais casos</th></tr>
 <tr><td class="num"><b>Alíquota zero</b></td><td>Cesta Básica Nacional de Alimentos, medicamentos e dispositivos médicos listados, hortícolas, frutas e ovos, transporte público coletivo urbano, ensino superior no ProUni, automóveis para pessoas com deficiência e taxistas</td></tr>
 <tr><td class="num"><b>Redução de 60%</b></td><td>Educação, saúde, dispositivos médicos e de acessibilidade, alimentos para consumo humano, higiene pessoal e limpeza de consumo popular, produtos e insumos agropecuários, produções artísticas e culturais, segurança nacional</td></tr>
@@ -280,12 +361,12 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <p>Alguns setores têm regras próprias de base e alíquota: <b>combustíveis</b> (cobrança monofásica, uma única vez na cadeia), <b>serviços financeiros</b>, <b>planos de saúde</b>, <b>bens imóveis</b> (redução de cerca de 50% na venda e 70% na locação), <b>cooperativas</b>, <b>bares, restaurantes, hotelaria e agências de turismo</b>, <b>concursos de prognósticos</b> e <b>sociedades anônimas do futebol</b>.</p>
 <div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="seletivo">8. Imposto Seletivo</h2>
+<h2 id="seletivo">9. Imposto Seletivo</h2>
 <p>Tributo extra, cobrado <b>uma única vez</b>, sobre bens e serviços prejudiciais à saúde ou ao meio ambiente. Começa em 2027. As alíquotas de cada item são fixadas por lei ordinária.</p>
 <div class="two"><ul><li>Veículos, embarcações e aeronaves</li><li>Produtos fumígenos (cigarros e similares)</li><li>Bebidas alcoólicas</li></ul><ul><li>Bebidas açucaradas</li><li>Bens minerais extraídos (alíquota máxima de 0,25%)</li><li>Concursos de prognósticos e apostas</li></ul></div>
 <p>Não incide sobre exportações, exceto na extração mineral, nem sobre energia elétrica e telecomunicações. Compõe a base da CBS e do IBS.</p>
 
-<h2 id="icms">9. ICMS e ISS na transição</h2>
+<h2 id="icms">10. ICMS e ISS na transição</h2>
 <div class="two"><div><h3>Continua igual (2027 e 2028)</h3><ul>
 <li>Apuração pela <b>conta gráfica</b>: débitos das saídas menos créditos das entradas, com transporte do saldo credor.</li>
 <li><b>EFD ICMS/IPI (SPED Fiscal)</b> mensal; o bloco do IPI segue para os produtos que ainda pagam IPI.</li>
@@ -298,7 +379,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <li>Benefícios de ICMS onerosos têm compensação por um fundo federal até 2032.</li></ul></div></div>
 <div class="box warn"><p><b>Saldo credor de ICMS:</b> o que existir no fim de 2032, depois de homologado pelo estado, poderá ser compensado com o IBS ou ressarcido em até 240 parcelas mensais. Mantenha o saldo conciliado e documentado desde já.</p></div>
 
-<h2 id="ipi">10. IPI e Zona Franca de Manaus</h2>
+<h2 id="ipi">11. IPI e Zona Franca de Manaus</h2>
 <p>A partir de 2027 o IPI tem <b>alíquota zero</b> para quase tudo. Ele continua apenas para produtos com <b>fabricação incentivada na Zona Franca de Manaus</b>, para preservar a vantagem competitiva da região até 2073. Quem fabrica esses itens fora da ZFM continua pagando IPI; quem produz lá segue isento.</p>
 <ul>
 <li>Critério legal: produto fabricado na ZFM em 2024 ou com projeto aprovado pela Suframa. A lista de NCMs é definida por decreto.</li>
@@ -308,7 +389,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box"><p><b>Exemplo, NCM 7314.41.00</b> (telas, grades e redes de aço galvanizadas): IPI de 9,75% hoje. A tendência é alíquota zero em 2027, porque não é produto típico da ZFM. Confirme no decreto com a lista oficial.</p></div>
 <div class="laws"><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/documentos-e-arquivos/tipi.docx/@@download/file" target="_blank" rel="noopener">TIPI (Receita) ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="split">11. Split payment</h2>
+<h2 id="split">12. Split payment</h2>
 <p>No momento do pagamento de uma compra, o banco ou a instituição de pagamento <b>separa automaticamente a CBS e o IBS</b> e envia direto ao governo. O fornecedor recebe o valor líquido.</p>
 <div class="scroll"><table><tr><th>Compra de R$ 1.000 + R$ 113 de CBS/IBS (2027)</th><th>Hoje</th><th>Com split payment</th></tr>
 <tr><td>Fornecedor recebe</td><td class="num">R$ 1.113</td><td class="num"><b>R$ 1.000</b></td></tr>
@@ -320,7 +401,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div><h3>Modalidades e efeitos</h3><ul>
 <li><b>Padrão:</b> consulta nota a nota; é o principal entre empresas.</li><li><b>Simplificado:</b> opcional no varejo; percentual fixo com acerto posterior.</li><li><b>Dinheiro</b> e meios não integrados: recolhimento normal.</li><li><b>Fornecedor:</b> perde o giro do imposto e precisa replanejar o caixa.</li><li>Implantação <b>gradual</b>, com datas definidas em regulamento.</li></ul></div></div>
 
-<h2 id="garantir">12. Como garantir o crédito nas compras</h2>
+<h2 id="garantir">13. Como garantir o crédito nas compras</h2>
 <p>O crédito do comprador só é liberado quando o imposto do fornecedor foi <b>efetivamente pago</b>.</p>
 <div class="scroll"><table><tr><th>Forma de quitação</th><th>Efeito no seu crédito</th></tr>
 <tr><td>Split payment</td><td>Disponível quase automaticamente.</td></tr>
@@ -334,13 +415,13 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box"><p><b>Recolhimento pelo comprador é condição comercial?</b> Não apenas. É uma <b>faculdade prevista na LC 214/2025</b> quando o pagamento não passa pelo split payment e não depende de autorização do fornecedor. Mesmo assim, convém combinar antes por causa do caixa do fornecedor, de boletos emitidos pelo valor cheio, de duplicatas descontadas em banco e da conciliação dos dois lados.</p>
 <p><b>Cláusula sugerida:</b> <i>"O comprador poderá recolher diretamente a CBS e o IBS incidentes, deduzindo o valor do pagamento ao fornecedor, conforme a LC 214/2025."</i></p></div>
 
-<h2 id="comercio">13. Exportação e importação</h2>
+<h2 id="comercio">14. Exportação e importação</h2>
 <div class="two"><div><h3>Exportação</h3><ul>
 <li>Bens e serviços exportados são <b>imunes</b> à CBS e ao IBS.</li><li>O exportador <b>mantém os créditos</b> das compras e pode pedir ressarcimento.</li><li>Há regimes de suspensão para compras destinadas à exportação e para drawback.</li></ul></div>
 <div><h3>Importação</h3><ul>
 <li>CBS e IBS incidem na importação de bens e serviços, com a mesma alíquota do produto nacional.</li><li>O importador contribuinte toma crédito do que pagou.</li><li>Serviços contratados do exterior também são tributados, inclusive plataformas digitais.</li></ul></div></div>
 
-<h2 id="nfe">14. Nota fiscal e obrigações</h2>
+<h2 id="nfe">15. Nota fiscal e obrigações</h2>
 <ul>
 <li><b>NF-e, NFC-e, CT-e e NFS-e</b> com grupos próprios de CBS, IBS e IS, código de situação tributária e código de classificação tributária por item.</li>
 <li><b>NFS-e padrão nacional</b> para serviços, integrada ao novo sistema.</li>
@@ -350,7 +431,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box warn"><p>Erros de cadastro, como NCM, código de serviço ou classificação errados, passam a afetar o crédito do cliente. Revise o cadastro de produtos e serviços antes de 2027.</p></div>
 <div class="laws"><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener">Portal SPED ↗</a></div>
 
-<h2 id="contratos">15. Preços e contratos</h2>
+<h2 id="contratos">16. Preços e contratos</h2>
 <ul>
 <li><b>Preço por fora:</b> a CBS e o IBS são somados ao preço, como um IVA. Defina se suas tabelas mostram preço líquido ou com imposto.</li>
 <li><b>Margem:</b> recalcule considerando o fim do PIS/Cofins embutido, o IPI zerado e os créditos novos.</li>
@@ -359,15 +440,18 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <li><b>Caixa:</b> com o split payment, o imposto sai no recebimento, não no mês seguinte.</li>
 </ul>
 
-<h2 id="faq">16. Perguntas frequentes</h2>
+<h2 id="faq">17. Perguntas frequentes</h2>
 <details><summary>O ICMS continua sendo apurado pela conta gráfica e pelo SPED?</summary><p>Sim. Em 2027 e 2028 nada muda no ICMS. De 2029 a 2032 a apuração é a mesma, com alíquotas reduzidas. A CBS e o IBS ficam em sistema separado.</p></details>
 <details><summary>Como sei se o fornecedor recolheu a CBS e o IBS?</summary><p>Pela apuração assistida da Receita e do Comitê Gestor, que mostra cada nota de entrada com o crédito liberado ou pendente. Não é preciso pedir comprovante ao fornecedor.</p></details>
 <details><summary>Posso reter e recolher o imposto do fornecedor?</summary><p>Sim, quando o pagamento não passa pelo split payment. É uma faculdade da lei; o valor é descontado do pagamento ao fornecedor. Combine antes e coloque no contrato.</p></details>
 <details><summary>Quais produtos continuam com IPI?</summary><p>Só os que têm fabricação incentivada na Zona Franca de Manaus, conforme lista por NCM definida em decreto. Os demais ficam com alíquota zero.</p></details>
 <details><summary>Empresa do Simples vai pagar mais?</summary><p>O DAS não muda. A diferença aparece para quem vende a outras empresas, porque o cliente aproveita menos crédito. Nesses casos vale simular a opção pelo regime regular de CBS e IBS.</p></details>
+<details><summary>O saldo credor de PIS e Cofins se perde em 2027?</summary><p>Não, desde que esteja apurado e registrado na EFD-Contribuições até 31/12/2026. Ele passa a abater a CBS, com preferência sobre os créditos novos, no prazo de 5 anos da origem. Ressarcimento em dinheiro só para créditos que já tinham esse direito.</p></details>
+<details><summary>Tenho estoque comprado no Lucro Presumido. Ganho algum crédito?</summary><p>Sim. O art. 381 da LC 214 concede crédito presumido de CBS de 9,25% sobre bens em estoque na virada que não geraram crédito de PIS e Cofins. É preciso inventário, apuração até 30/06/2027, e o uso é em 12 parcelas, só contra a CBS.</p></details>
+<details><summary>E o saldo credor de IPI?</summary><p>Não há regra de transição na LC 214. Vale a lei do IPI (art. 11 da Lei 9.779/1999): ressarcimento ou compensação com outros tributos federais, em até 5 anos da origem.</p></details>
 <details><summary>O que fazer com o saldo credor de ICMS?</summary><p>Mantê-lo conciliado. O saldo existente no fim de 2032 poderá ser compensado com o IBS ou ressarcido em até 240 parcelas, depois de homologado pelo estado.</p></details>
 
-<h2 id="glossario">17. Glossário</h2>
+<h2 id="glossario">18. Glossário</h2>
 <dl>
 <dt>IVA dual</dt><dd>Imposto sobre valor agregado dividido em dois: CBS federal e IBS subnacional.</dd>
 <dt>Alíquota de referência</dt><dd>Alíquota fixada pelo Senado para manter a arrecadação; cada ente pode adotar outra para o IBS.</dd>
@@ -379,17 +463,19 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <dt>Monofásico</dt><dd>Imposto cobrado uma única vez na cadeia, como nos combustíveis.</dd>
 </dl>
 
-<h2 id="legislacao">18. Legislação</h2>
+<h2 id="legislacao">19. Legislação</h2>
 <div class="scroll"><table><tr><th>Norma</th><th>O que trata</th></tr>
 <tr><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener"><b>EC 132/2023</b> ↗</a></td><td>Emenda da Reforma Tributária: cria CBS, IBS e IS e o cronograma de 2026 a 2033</td></tr>
 <tr><td><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener"><b>LC 214/2025</b> ↗</a></td><td>Regulamenta IBS, CBS e IS: alíquotas, reduções, créditos, split payment, recolhimento pelo adquirente, IPI e ZFM, Simples, regimes específicos</td></tr>
 <tr><td><a href="https://legis.senado.leg.br/sdleg-getter/documento/download/b57ec9b4-0745-4ded-a282-7142f05a5428" target="_blank" rel="noopener"><b>Acórdão TCU 2933/2026 (CAE)</b> ↗</a></td><td>Cálculo da alíquota de referência da CBS para 2027: 11,3%</td></tr>
+<tr><td><a href="https://www.planalto.gov.br/ccivil_03/leis/l9779.htm" target="_blank" rel="noopener"><b>Lei 9.779/1999</b> ↗</a></td><td>Art. 11: manutenção, ressarcimento e compensação do saldo credor de IPI</td></tr>
+<tr><td><b>Decreto 12.955/2026</b></td><td>Regulamento da CBS: procedimentos dos créditos de PIS e Cofins e do estoque (arts. 605 a 613)</td></tr>
 <tr><td><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener"><b>LC 123/2006</b> ↗</a></td><td>Simples Nacional</td></tr>
 <tr><td><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/documentos-e-arquivos/tipi.docx/@@download/file" target="_blank" rel="noopener"><b>TIPI</b> ↗</a></td><td>Tabela de alíquotas do IPI por NCM</td></tr>
 <tr><td><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener"><b>Portal SPED</b> ↗</a></td><td>EFD ICMS/IPI, ECD, ECF e leiautes de documentos fiscais</td></tr></table></div>
 <p style="font-size:14px;color:var(--mute)">Leis complementares posteriores, resoluções do Senado, decretos e atos do Comitê Gestor completam a regulamentação. Confira sempre a redação vigente.</p>
 
-<h2 id="checklist">19. Checklist para 2027</h2>
+<h2 id="checklist">20. Checklist para 2027</h2>
 <p style="font-size:14px;color:var(--mute)">Marque o que já foi feito. As marcações ficam salvas só neste navegador.</p>
 <ul class="chk" id="chk"></ul>
 
@@ -423,7 +509,7 @@ document.querySelectorAll('main h2').forEach(h=>{const m=h.firstChild&&h.firstCh
 const prog=$('prog'),links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
 const onScroll=()=>{const d=document.documentElement,mx=d.scrollHeight-d.clientHeight;prog.style.width=(mx>0?d.scrollTop/mx*100:0)+'%';let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<140)cur=sc}links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on&&getComputedStyle(a.parentNode).display==='flex')a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const C=["Simular a carga de CBS (11,2%) em comparação com o PIS e a Cofins de hoje","Acompanhar a resolução do Senado sobre a alíquota da CBS","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Conciliar o saldo credor de ICMS","Simples: avaliar a opção por CBS e IBS fora do DAS","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
+const C=["Simular a carga de CBS (11,2%) em comparação com o PIS e a Cofins de hoje","Acompanhar a resolução do Senado sobre a alíquota da CBS","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Fazer o inventário valorado do estoque em 31/12/2026 (crédito presumido de 9,25%)","Escriturar todos os créditos de PIS e Cofins na EFD-Contribuições até 31/12/2026","Pedir ressarcimento ou compensação do saldo credor de IPI","Conciliar o saldo credor de ICMS","Simples: avaliar a opção por CBS e IBS fora do DAS","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
 let st={};try{st=JSON.parse(localStorage.getItem('guia27chk')||'{}')}catch(e){}
 const ul=document.getElementById('chk');
 ul.innerHTML=C.map((c,i)=>`<li><label><input type="checkbox" id="g${i}" ${st[i]?'checked':''}><span>${c}</span></label></li>`).join('');
@@ -431,5 +517,25 @@ ul.addEventListener('change',e=>{st[e.target.id.slice(1)]=e.target.checked;try{l
 }
 </script>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh_t"><div>
+<div class="row"><img src="icon-192.png" alt=""><div><h3 id="sh_t">Instalar o app</h3><small style="color:var(--mute)">Reforma Tributária 2027 na tela inicial, funcionando até sem internet.</small></div></div>
+<div id="sh_ios" hidden><b>iPhone e iPad (Safari)</b><ol><li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima) na barra do Safari.</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol></div>
+<div id="sh_and"><b>Android (Chrome) e computador</b><ol><li>Abra o menu <b>⋮</b> do navegador.</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme em <b>Instalar</b>.</li></ol></div>
+<button type="button" id="sh_ok">Entendi</button></div></div>
+<script>
+{
+const btn=document.getElementById('inst'),sh=document.getElementById('sheet');let dp=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone)btn.hidden=true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;btn.hidden=false});
+addEventListener('appinstalled',()=>{btn.hidden=true;dp=null});
+btn.addEventListener('click',async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}document.getElementById('sh_ios').hidden=!ios;document.getElementById('sh_and').hidden=ios;sh.hidden=false});
+document.getElementById('sh_ok').addEventListener('click',()=>sh.hidden=true);
+sh.addEventListener('click',e=>{if(e.target===sh)sh.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')sh.hidden=true});
+if('serviceWorker' in navigator&&isSecureContext){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+}
+</script>
 </body>
 </html>
