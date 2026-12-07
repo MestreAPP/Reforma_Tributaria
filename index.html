@@ -132,6 +132,30 @@ dt{font-weight:600}dd{margin:0;color:var(--mute)}
 .out p{grid-column:1/-1;font-size:13px;color:var(--mute);margin:4px 0 0;line-height:1.5}
 .calc button{font:600 14px Inter,sans-serif;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
 .calc button:hover{border-color:var(--acc)}
+.dzwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:light-dark(#e9edf2,#1a2333);padding:16px;margin:12px 0}
+.dz{min-width:760px;max-width:840px;margin:0 auto;background:#fff;color:#000;font:10px/1.25 Arial,Helvetica,sans-serif;padding:14px 16px;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.dz .r{display:flex}
+.dz .c{border:1px solid #000;margin:-1px 0 0 -1px;padding:2px 5px 3px;flex:1;min-height:27px;min-width:0}
+.dz .c small{display:block;font-size:6.8px;text-transform:uppercase;letter-spacing:0}
+.dz .c b{font-size:10px;font-weight:600;white-space:nowrap}
+.dz .num b{display:block;text-align:right}
+.dz .dt{font-size:8.5px;font-weight:700;margin:7px 0 2px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.dz .new{background:#ecfdf5;box-shadow:inset 0 0 0 2px #059669}
+.dz .tagn{background:#059669;color:#fff;font-size:7.5px;padding:1px 6px;border-radius:3px;text-transform:none;font-weight:700}
+.dz table{width:100%;border-collapse:collapse;font-size:8.3px}
+.dz tr th,.dz tr td{border:1px solid #000;padding:2px 3px;background:#fff;color:#000;vertical-align:top}
+.dz tr th{font-size:6.6px;font-weight:600;text-align:center;line-height:1.15}
+.dz tr td.n{text-align:right;white-space:nowrap}
+.dz tr.sub td{background:#ecfdf5;font-size:7.8px;color:#064e3b;border-top:0}
+.dz .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 40px/1 Arial,sans-serif;color:rgba(220,38,38,.13);transform:rotate(-22deg);text-align:center}
+.dz .bars{height:30px;margin:2px 0;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 3px,#000 3px 4px,#fff 4px 6px,#000 6px 9px,#fff 9px 10px,#000 10px 11px,#fff 11px 14px)}
+.dz .big{font-size:15px;font-weight:700;text-align:center}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;margin:6px 0}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--mute);padding:8px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.dzleg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:10px;margin:12px 0}
+.dzleg div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--card)}
+.dzleg b{display:block;color:var(--accink)}
 footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;color:var(--mute);background:var(--soft)}
 @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:sticky;top:56px;z-index:10;padding:10px 0;margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;max-height:none;scrollbar-width:none}.toc b{display:none}.toc a{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 14px;margin:0}.toc a:before{display:none}h2{margin-top:52px}html{scroll-padding-top:120px}}
 @media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
@@ -175,7 +199,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 
 <div class="band"><div class="wrap layout">
 <nav class="toc" aria-label="Índice"><b>Neste guia</b>
-<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#virada">Virada de 31/12/2026</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
+<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#virada">Virada de 31/12/2026</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#danfe">DANFE da reforma</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
 </nav>
 <main>
 
@@ -431,7 +455,31 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box warn"><p>Erros de cadastro, como NCM, código de serviço ou classificação errados, passam a afetar o crédito do cliente. Revise o cadastro de produtos e serviços antes de 2027.</p></div>
 <div class="laws"><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener">Portal SPED ↗</a></div>
 
-<h2 id="contratos">16. Preços e contratos</h2>
+<h2 id="danfe">16. DANFE da reforma (NT 2026.010)</h2>
+<p>A <b>Nota Técnica 2026.010</b> do Portal da NF-e define o novo leiaute de impressão do <b>DANFE da NF-e (modelo 55)</b> com IBS, CBS e Imposto Seletivo. Ela muda só a impressão, em papel e em PDF; o leiaute do XML continua o das notas técnicas da reforma.</p>
+<div class="scroll"><table><tr><th>Ponto</th><th>O que diz</th></tr>
+<tr><td>Versão e aprovação</td><td>NT 2026.010 v1.00, aprovada pelo Ato Técnico Conjunto RFB/SUFIS/CGIBS nº 8/2026, publicado em 01/10/2026</td></tr>
+<tr class="hl"><td>Produção</td><td><b>01/12/2026</b>, sem período de testes. O adiamento para 14/12/2026 atingiu outras NTs (2026.005, 2026.006 e 2026.008), não esta</td></tr>
+<tr><td>Novo quadro de totais</td><td><b>"Total do IBS/CBS/IS"</b>, logo depois do quadro de cálculo do ICMS/IPI: Valor do IBS UF (vIBSUF), Valor do IBS Município (vIBSMun), Valor da CBS (vCBS) e Imposto Seletivo</td></tr>
+<tr><td>Itens</td><td>Por item: cClassTrib, base de cálculo (vBC), alíquotas e valores de IBS UF (pIBSUF), IBS Município (pIBSMun), CBS (pCBS) e IS</td></tr>
+<tr><td>Alíquota efetiva</td><td>Com redução ou compra governamental (grupo gRed), imprime-se a <b>alíquota efetiva</b> (pAliqEfet) no lugar da nominal</td></tr>
+<tr><td>Pendências</td><td>Campo de regime de apuração do IBS/CBS reservado, sem impressão até nova NT; QR Code com alteração futura, sem data. DANFE simplificado e NFC-e têm notas próprias</td></tr></table></div>
+
+<h3>Modelos de DANFE</h3>
+<p>Escolha o cenário. As áreas em verde são as novidades da NT 2026.010.</p>
+<div class="seg" role="group" aria-label="Cenário do DANFE"><button type="button" data-k="t26" aria-pressed="true">Dez/2026 (teste)</button><button type="button" data-k="p27" aria-pressed="false">2027 padrão</button><button type="button" data-k="r27" aria-pressed="false">2027 com redução de 60%</button></div>
+<div class="dzwrap"><div class="dz" id="dz"></div></div>
+<p style="font-size:13px;color:var(--mute)">Deslize para os lados no celular para ver o DANFE inteiro. Dados fictícios; base de IBS/CBS simplificada (valor dos produtos menos ICMS).</p>
+<div class="dzleg">
+<div><b>1. Quadro "Total do IBS/CBS/IS"</b>Novo bloco logo abaixo do cálculo do ICMS/IPI, com os totais de IBS UF, IBS Município, CBS e IS.</div>
+<div><b>2. Linha de tributos por item</b>cClassTrib, base, alíquota e valor de cada tributo novo, para cada produto.</div>
+<div><b>3. Alíquota efetiva</b>No cenário com redução, o DANFE mostra a alíquota já reduzida (pAliqEfet), não a cheia.</div>
+<div><b>4. 2026 × 2027</b>Em 2026 os valores são de teste (CBS 0,9% e IBS 0,1%). Em 2027 a CBS passa a 11,2% e o IPI vai a zero.</div>
+</div>
+<div class="box warn"><p><b>Modelo ilustrativo.</b> Não consegui acessar o PDF oficial da NT a partir deste ambiente; o desenho foi montado com os campos e regras divulgados em resumos da NT. A posição exata dos campos, os rótulos impressos, o campo do Imposto Seletivo e a divisão do IBS entre UF e município em 2027 devem ser conferidos na NT 2026.010 v1.00 no Portal da NF-e antes de ajustar o emissor.</p></div>
+<div class="laws"><a href="https://www.nfe.fazenda.gov.br/portal/principal.aspx" target="_blank" rel="noopener">Portal Nacional da NF-e ↗</a></div>
+
+<h2 id="contratos">17. Preços e contratos</h2>
 <ul>
 <li><b>Preço por fora:</b> a CBS e o IBS são somados ao preço, como um IVA. Defina se suas tabelas mostram preço líquido ou com imposto.</li>
 <li><b>Margem:</b> recalcule considerando o fim do PIS/Cofins embutido, o IPI zerado e os créditos novos.</li>
@@ -440,7 +488,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <li><b>Caixa:</b> com o split payment, o imposto sai no recebimento, não no mês seguinte.</li>
 </ul>
 
-<h2 id="faq">17. Perguntas frequentes</h2>
+<h2 id="faq">18. Perguntas frequentes</h2>
 <details><summary>O ICMS continua sendo apurado pela conta gráfica e pelo SPED?</summary><p>Sim. Em 2027 e 2028 nada muda no ICMS. De 2029 a 2032 a apuração é a mesma, com alíquotas reduzidas. A CBS e o IBS ficam em sistema separado.</p></details>
 <details><summary>Como sei se o fornecedor recolheu a CBS e o IBS?</summary><p>Pela apuração assistida da Receita e do Comitê Gestor, que mostra cada nota de entrada com o crédito liberado ou pendente. Não é preciso pedir comprovante ao fornecedor.</p></details>
 <details><summary>Posso reter e recolher o imposto do fornecedor?</summary><p>Sim, quando o pagamento não passa pelo split payment. É uma faculdade da lei; o valor é descontado do pagamento ao fornecedor. Combine antes e coloque no contrato.</p></details>
@@ -451,7 +499,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <details><summary>E o saldo credor de IPI?</summary><p>Não há regra de transição na LC 214. Vale a lei do IPI (art. 11 da Lei 9.779/1999): ressarcimento ou compensação com outros tributos federais, em até 5 anos da origem.</p></details>
 <details><summary>O que fazer com o saldo credor de ICMS?</summary><p>Mantê-lo conciliado. O saldo existente no fim de 2032 poderá ser compensado com o IBS ou ressarcido em até 240 parcelas, depois de homologado pelo estado.</p></details>
 
-<h2 id="glossario">18. Glossário</h2>
+<h2 id="glossario">19. Glossário</h2>
 <dl>
 <dt>IVA dual</dt><dd>Imposto sobre valor agregado dividido em dois: CBS federal e IBS subnacional.</dd>
 <dt>Alíquota de referência</dt><dd>Alíquota fixada pelo Senado para manter a arrecadação; cada ente pode adotar outra para o IBS.</dd>
@@ -463,7 +511,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <dt>Monofásico</dt><dd>Imposto cobrado uma única vez na cadeia, como nos combustíveis.</dd>
 </dl>
 
-<h2 id="legislacao">19. Legislação</h2>
+<h2 id="legislacao">20. Legislação</h2>
 <div class="scroll"><table><tr><th>Norma</th><th>O que trata</th></tr>
 <tr><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener"><b>EC 132/2023</b> ↗</a></td><td>Emenda da Reforma Tributária: cria CBS, IBS e IS e o cronograma de 2026 a 2033</td></tr>
 <tr><td><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener"><b>LC 214/2025</b> ↗</a></td><td>Regulamenta IBS, CBS e IS: alíquotas, reduções, créditos, split payment, recolhimento pelo adquirente, IPI e ZFM, Simples, regimes específicos</td></tr>
@@ -475,7 +523,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <tr><td><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener"><b>Portal SPED</b> ↗</a></td><td>EFD ICMS/IPI, ECD, ECF e leiautes de documentos fiscais</td></tr></table></div>
 <p style="font-size:14px;color:var(--mute)">Leis complementares posteriores, resoluções do Senado, decretos e atos do Comitê Gestor completam a regulamentação. Confira sempre a redação vigente.</p>
 
-<h2 id="checklist">20. Checklist para 2027</h2>
+<h2 id="checklist">21. Checklist para 2027</h2>
 <p style="font-size:14px;color:var(--mute)">Marque o que já foi feito. As marcações ficam salvas só neste navegador.</p>
 <ul class="chk" id="chk"></ul>
 
@@ -509,7 +557,48 @@ document.querySelectorAll('main h2').forEach(h=>{const m=h.firstChild&&h.firstCh
 const prog=$('prog'),links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
 const onScroll=()=>{const d=document.documentElement,mx=d.scrollHeight-d.clientHeight;prog.style.width=(mx>0?d.scrollTop/mx*100:0)+'%';let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<140)cur=sc}links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on&&getComputedStyle(a.parentNode).display==='flex')a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const C=["Simular a carga de CBS (11,2%) em comparação com o PIS e a Cofins de hoje","Acompanhar a resolução do Senado sobre a alíquota da CBS","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Fazer o inventário valorado do estoque em 31/12/2026 (crédito presumido de 9,25%)","Escriturar todos os créditos de PIS e Cofins na EFD-Contribuições até 31/12/2026","Pedir ressarcimento ou compensação do saldo credor de IPI","Conciliar o saldo credor de ICMS","Simples: avaliar a opção por CBS e IBS fora do DAS","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
+
+const DZI=[{cod:'TG-150',desc:'TELA ALAMBRADO GALVANIZADA FIO 12 - 1,50 X 25 M',ncm:'73144100',un:'RL',q:50,vu:320},{cod:'TH-100',desc:'TELA HEXAGONAL GALVANIZADA 1/2" - 1,00 X 50 M',ncm:'73144100',un:'RL',q:20,vu:185}];
+const DZS={t26:{ipi:9.75,cbs:.9,uf:.1,mun:0,red:0,cst:'000',cct:'000001',obs:'Ano-teste 2026: IBS e CBS destacados para validação, compensáveis com PIS/Cofins.'},
+ p27:{ipi:0,cbs:11.2,uf:.05,mun:.05,red:0,cst:'000',cct:'000001',obs:'2027: CBS de 11,2% (referência TCU de 11,3% menos 0,1 ponto). IPI com alíquota zero. IBS de teste de 0,1% dividido entre UF e município (conferir).'},
+ r27:{ipi:0,cbs:11.2,uf:.05,mun:.05,red:.6,cst:'200',cct:'200xxx*',obs:'Cenário hipotético com redução de 60%: o DANFE imprime a alíquota efetiva (pAliqEfet). *cClassTrib conforme a tabela oficial de classificação tributária.'}};
+const fm=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fp=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})+'%';
+const cel=(l,v,cl='',fl=1)=>`<div class="c ${cl}" style="flex:${fl}"><small>${l}</small><b>${v}</b></div>`;
+function danfe(k){
+ const S=DZS[k],ef=x=>x*(1-S.red);let T={p:0,bc:0,icms:0,ipi:0,uf:0,mun:0,cbs:0};
+ const rows=DZI.map(it=>{const v=it.q*it.vu,ic=v*.18,ip=v*S.ipi/100,bc=v-ic,u=bc*ef(S.uf)/100,m=bc*ef(S.mun)/100,c=bc*ef(S.cbs)/100;
+  T.p+=v;T.bc+=v;T.icms+=ic;T.ipi+=ip;T.uf+=u;T.mun+=m;T.cbs+=c;
+  const al=S.red?'alíq. efetiva ':'';
+  return `<tr><td>${it.cod}</td><td>${it.desc}</td><td>${it.ncm}</td><td>0102</td><td>5102</td><td>${it.un}</td><td class="n">${fm(it.q)}</td><td class="n">${fm(it.vu)}</td><td class="n">${fm(v)}</td><td class="n">${fm(v)}</td><td class="n">${fm(ic)}</td><td class="n">${fm(ip)}</td><td class="n">18,00</td><td class="n">${fm(S.ipi)}</td></tr>
+  <tr class="sub"><td colspan="14">CST IBS/CBS <b>${S.cst}</b> · cClassTrib <b>${S.cct}</b> · BC IBS/CBS <b>${fm(bc)}</b> · IBS UF ${al}<b>${fp(ef(S.uf))}</b> = <b>${fm(u)}</b> · IBS Mun ${al}<b>${fp(ef(S.mun))}</b> = <b>${fm(m)}</b> · CBS ${al}<b>${fp(ef(S.cbs))}</b> = <b>${fm(c)}</b> · IS <b>0,00</b></td></tr>`}).join('');
+ const vnf=T.p+T.ipi;
+ $('dz').innerHTML=`<div class="wm">SEM VALOR FISCAL<br>MODELO ILUSTRATIVO</div>
+ <div class="r"><div class="c" style="flex:2.4"><small>Recebemos de EMPRESA EXEMPLO DE TELAS LTDA os produtos constantes da nota fiscal indicada ao lado</small><b>&nbsp;</b></div><div class="c" style="flex:1"><small>NF-e</small><b>Nº 000.001.234 · SÉRIE 1</b></div></div>
+ <div class="r" style="margin-top:6px"><div class="c" style="flex:2.2;min-height:78px"><b style="font-size:12px">EMPRESA EXEMPLO DE TELAS LTDA</b><br>RUA EXEMPLO, 100 – CENTRO<br>CIDADE EXEMPLO – UF – CEP 00000-000<br>FONE (00) 0000-0000</div>
+ <div class="c" style="flex:1;text-align:center"><div class="big">DANFE</div><small style="text-transform:none">Documento Auxiliar da Nota Fiscal Eletrônica</small><b>1 – SAÍDA</b><br><b>Nº 000.001.234</b><br><b>SÉRIE 1 · FOLHA 1/1</b></div>
+ <div class="c" style="flex:2.4"><div class="bars"></div><small>Chave de acesso</small><b style="font-size:8.5px">0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000</b><br><small style="text-transform:none">Consulta de autenticidade no portal nacional da NF-e ou no site da Sefaz autorizadora</small></div></div>
+ <div class="r">${cel('Natureza da operação','VENDA DE MERCADORIA','',3)}${cel('Protocolo de autorização de uso','000000000000000 – 01/12/2026 10:00','',2)}</div>
+ <div class="r">${cel('Inscrição estadual','000.000.000.000')}${cel('Insc. estadual do subst. trib.','')}${cel('CNPJ','00.000.000/0001-00')}</div>
+ <div class="dt">Destinatário / remetente</div>
+ <div class="r">${cel('Nome / razão social','CLIENTE EXEMPLO COMÉRCIO LTDA','',3)}${cel('CNPJ / CPF','00.000.000/0002-00','',1.4)}${cel('Data da emissão','01/12/2026')}</div>
+ <div class="r">${cel('Endereço','AV. MODELO, 500','',2.2)}${cel('Bairro','INDUSTRIAL')}${cel('Município','CIDADE EXEMPLO')}${cel('UF','UF','',.3)}${cel('Inscrição estadual','000.000.000.000')}</div>
+ <div class="dt">Cálculo do imposto</div>
+ <div class="r">${cel('Base de cálc. do ICMS',fm(T.bc),'num')}${cel('Valor do ICMS',fm(T.icms),'num')}${cel('Base cálc. ICMS ST','0,00','num')}${cel('Valor do ICMS ST','0,00','num')}${cel('Valor total dos produtos',fm(T.p),'num')}</div>
+ <div class="r">${cel('Valor do frete','0,00','num')}${cel('Valor do seguro','0,00','num')}${cel('Desconto','0,00','num')}${cel('Outras desp.','0,00','num')}${cel('Valor do IPI',fm(T.ipi),'num')}${cel('Valor total da nota',fm(vnf),'num')}</div>
+ <div class="dt">Total do IBS/CBS/IS <span class="tagn">Novo · NT 2026.010</span></div>
+ <div class="r">${cel('Valor do IBS UF',fm(T.uf),'num new')}${cel('Valor do IBS Município',fm(T.mun),'num new')}${cel('Valor total do IBS',fm(T.uf+T.mun),'num new')}${cel('Valor da CBS',fm(T.cbs),'num new')}${cel('Valor do IS','0,00','num new')}</div>
+ <div class="dt">Transportador / volumes transportados</div>
+ <div class="r">${cel('Razão social','TRANSPORTES EXEMPLO LTDA','',2.5)}${cel('Frete','0 – EMITENTE')}${cel('Placa','AAA0A00')}${cel('UF','UF','',.4)}${cel('Quantidade','70')}${cel('Espécie','ROLOS')}</div>
+ <div class="dt">Dados dos produtos / serviços <span class="tagn">Linha verde por item: IBS/CBS/IS</span></div>
+ <table><tr><th>CÓDIGO</th><th>DESCRIÇÃO DO PRODUTO / SERVIÇO</th><th>NCM/SH</th><th>CST</th><th>CFOP</th><th>UN</th><th>QUANT.</th><th>VALOR UNIT.</th><th>VALOR TOTAL</th><th>B. CÁLC. ICMS</th><th>VALOR ICMS</th><th>VALOR IPI</th><th>ALÍQ. ICMS</th><th>ALÍQ. IPI</th></tr>${rows}</table>
+ <div class="dt">Dados adicionais</div>
+ <div class="r"><div class="c" style="flex:2;min-height:48px"><small>Informações complementares</small>${S.obs}</div><div class="c" style="flex:1"><small>Reservado ao fisco</small></div></div>`;
+}
+const segB=[...document.querySelectorAll('.seg button')];
+segB.forEach(bt=>bt.addEventListener('click',()=>{segB.forEach(x=>x.setAttribute('aria-pressed',x===bt));danfe(bt.dataset.k)}));
+danfe('t26');
+const C=["Simular a carga de CBS (11,2%) em comparação com o PIS e a Cofins de hoje","Acompanhar a resolução do Senado sobre a alíquota da CBS","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Fazer o inventário valorado do estoque em 31/12/2026 (crédito presumido de 9,25%)","Escriturar todos os créditos de PIS e Cofins na EFD-Contribuições até 31/12/2026","Pedir ressarcimento ou compensação do saldo credor de IPI","Atualizar o emissor para o novo DANFE da NT 2026.010 (produção em 01/12/2026)","Conciliar o saldo credor de ICMS","Simples: avaliar a opção por CBS e IBS fora do DAS","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
 let st={};try{st=JSON.parse(localStorage.getItem('guia27chk')||'{}')}catch(e){}
 const ul=document.getElementById('chk');
 ul.innerHTML=C.map((c,i)=>`<li><label><input type="checkbox" id="g${i}" ${st[i]?'checked':''}><span>${c}</span></label></li>`).join('');
