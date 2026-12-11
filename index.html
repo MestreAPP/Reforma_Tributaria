@@ -77,8 +77,8 @@ header p{max-width:62ch;font-size:18px;margin-top:18px}
 .toc b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;margin:1px 0;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.35;counter-increment:t;transition:background .15s,color .15s}
 .toc a:before{content:counter(t);flex:none;min-width:1.6em;font:700 12px "Plus Jakarta Sans",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
-.toc a[href="#calculadora"]{counter-increment:none}
-.toc a[href="#calculadora"]:before{content:"↳"}
+.toc a[href="#calculadora"],.toc a[href="#simulador"]{counter-increment:none}
+.toc a[href="#calculadora"]:before,.toc a[href="#simulador"]:before{content:"↳"}
 .toc a:hover{background:var(--soft);color:var(--accink)}
 .toc a.on{background:var(--acc);color:#fff;font-weight:600;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
 .toc a.on:before{color:rgba(255,255,255,.8)}
@@ -199,7 +199,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 
 <div class="band"><div class="wrap layout">
 <nav class="toc" aria-label="Índice"><b>Neste guia</b>
-<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#virada">Virada de 31/12/2026</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#danfe">DANFE da reforma</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
+<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#virada">Virada de 31/12/2026</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#simples">Simples e regime híbrido</a><a href="#simulador">Simulador do Simples</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#danfe">DANFE da reforma</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
 </nav>
 <main>
 
@@ -365,15 +365,66 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <tr><td>2027: saúde ou educação (redução de 60%)</td><td class="num">R$ 4.160</td></tr></table></div></div>
 <p>Atenção: em vendas para outras empresas, o cliente toma o crédito da CBS. O aumento pesa sobretudo quando o cliente é consumidor final.</p>
 <h3>Simples Nacional</h3>
+<p>O DAS continua, mas a empresa pode escolher recolher CBS e IBS fora dele (o chamado <b>regime híbrido</b>). Veja a <a href="#simples">seção 8</a>, com simulador.</p>
+
+
+<h2 id="simples">8. Simples Nacional e regime híbrido</h2>
+<p>O Simples Nacional <b>continua existindo</b>, com o DAS, as mesmas faixas e os mesmos anexos. O que muda é o que está dentro do DAS e a possibilidade de tirar a CBS e o IBS de dentro dele.</p>
+<h3>O que muda dentro do DAS</h3>
+<div class="scroll"><table><tr><th>Período</th><th>Parcela do DAS</th></tr>
+<tr><td>Até 2026</td><td>PIS, Cofins, ICMS e ISS dentro do DAS, como hoje</td></tr>
+<tr class="hl"><td>2027 e 2028</td><td>A parcela de <b>PIS e Cofins vira CBS</b>, com os mesmos percentuais de repartição. ICMS e ISS continuam</td></tr>
+<tr><td>2029 a 2032</td><td>A parcela de ICMS e ISS vai sendo trocada pelo <b>IBS</b>, na mesma proporção da transição (90%, 80%, 70%, 60%)</td></tr>
+<tr><td>2033</td><td>DAS com CBS e IBS no lugar dos cinco tributos antigos</td></tr></table></div>
+<p>Para quem fica com tudo no DAS, a <b>alíquota efetiva não muda</b> por causa da reforma. O MEI continua pagando valores fixos.</p>
+<h3>As duas formas de recolher</h3>
+<div class="scroll"><table><tr><th></th><th>Simples "puro" (tudo no DAS)</th><th>Regime híbrido (CBS e IBS fora do DAS)</th></tr>
+<tr><td>Como paga CBS e IBS</td><td>Dentro do DAS, pela alíquota do anexo</td><td>Fora do DAS, pelo regime regular (alíquota cheia, 10,4% de CBS em 2027), com apuração própria</td></tr>
+<tr><td>Demais tributos</td><td>No DAS</td><td>Continuam no DAS (IRPJ, CSLL, CPP, ICMS e ISS até 2032)</td></tr>
+<tr><td>Crédito nas compras</td><td>Não toma crédito</td><td><b>Toma crédito</b> de CBS e IBS das compras</td></tr>
+<tr><td>Crédito do cliente empresa</td><td>Só o valor de CBS e IBS que está dentro do DAS, em geral pequeno</td><td><b>Integral</b>, pela alíquota destacada na nota</td></tr>
+<tr><td>Preço</td><td>Imposto embutido no DAS</td><td>CBS e IBS "por fora", somados ao preço</td></tr>
+<tr><td>Obrigações</td><td>As de hoje</td><td>Mais a apuração de CBS e IBS, destaque na nota e split payment</td></tr>
+<tr><td>Costuma ser melhor para</td><td>Quem vende ao <b>consumidor final</b> e compra pouco</td><td>Quem vende a <b>outras empresas</b> do regime regular ou compra muito com crédito</td></tr></table></div>
+<h3>Como fazer a opção</h3>
 <ul>
-<li>O DAS continua e já inclui a parcela de CBS e IBS.</li>
-<li>O cliente empresa só aproveita como crédito o valor efetivamente recolhido dentro do DAS, em geral bem menor que no regime regular.</li>
-<li><b>Opção:</b> recolher CBS e IBS fora do DAS, pelo regime regular, e dar crédito integral ao cliente. A escolha é semestral; o prazo para o 2º semestre de 2027 deve ser em abril de 2027.</li>
-<li>Para quem vende ao consumidor final, ficar no DAS completo costuma ser melhor. Para quem vende a outras empresas, vale simular.</li>
+<li>A opção pelo regime híbrido é <b>semestral</b> e vale para o semestre inteiro.</li>
+<li>Pela regra da LC 214/2025, que alterou a LC 123/2006, ela é feita em <b>setembro</b>, para valer de janeiro a junho do ano seguinte, e em <b>abril</b>, para valer de julho a dezembro. Para o 2º semestre de 2027, o prazo deve ser <b>abril de 2027</b>.</li>
+<li>Empresa em início de atividade pode optar na abertura.</li>
+<li>Confirme datas e procedimento no Portal do Simples Nacional, porque o Comitê Gestor do Simples ainda regulamenta detalhes.</li>
+</ul>
+<h3>Quanto crédito o cliente leva</h3>
+<div class="box ex"><p><b>Exemplo:</b> venda de R$ 10.000 por uma empresa do Anexo III com alíquota efetiva de 13,03%, a uma empresa do Lucro Real, em 2027.</p>
+<div class="scroll"><table><tr><th>Fornecedor</th><th>Crédito de CBS do cliente</th></tr>
+<tr><td>Simples puro: CBS dentro do DAS (13,03% × 16,6% de parcela de PIS/Cofins)</td><td class="num">≈ R$ 216</td></tr>
+<tr><td>Regime híbrido: CBS de 10,4% por fora</td><td class="num"><b>R$ 1.040</b></td></tr></table></div>
+<p>Para o cliente, comprar do fornecedor no híbrido pode sair mais barato, mesmo com a nota maior, porque ele recupera R$ 1.040 em vez de R$ 216.</p></div>
+<h3 id="simulador">Simulador: Simples puro × regime híbrido (2027)</h3>
+<form class="calc" id="sim" onsubmit="return false">
+<div>
+<label>Anexo do Simples<select id="s_anx"><option value="I">Anexo I: comércio</option><option value="II">Anexo II: indústria</option><option value="III" selected>Anexo III: serviços</option><option value="IV">Anexo IV: serviços (limpeza, obras, advocacia…)</option><option value="V">Anexo V: serviços (sem Fator R)</option></select></label>
+<label>Receita bruta dos últimos 12 meses (R$)<input id="s_rbt" type="number" inputmode="decimal" value="1200000" step="10000" min="0"></label>
+<label>Faturamento do mês (R$)<input id="s_fat" type="number" inputmode="decimal" value="100000" step="1000" min="0"></label>
+<label>Quanto das vendas vai para empresas do regime regular (%)<input id="s_b2b" type="number" inputmode="decimal" value="100" step="5" min="0" max="100"></label>
+<label>Compras do mês com crédito de CBS, de fornecedores do regime regular (R$)<input id="s_comp" type="number" inputmode="decimal" value="10000" step="1000" min="0"></label>
+<label>Tratamento da atividade no regime regular<select id="s_red"><option value="0">Padrão (sem redução)</option><option value="0.3">Redução de 30%</option><option value="0.6">Redução de 60%</option></select></label>
+<label>Alíquota da CBS no regime regular (%)<input id="s_al" type="number" inputmode="decimal" value="10.4" step="0.1" min="0"></label>
+<button type="button" id="s_reset">Restaurar exemplo</button>
+</div>
+<div class="out" id="s_out" aria-live="polite"></div>
+</form>
+<div class="box"><p><b>Como ler o resultado:</b> no híbrido a empresa paga mais imposto, mas a CBS vai por fora, somada ao preço, e o cliente empresa recupera esse valor como crédito. Por isso o simulador mostra também o <b>imposto que fica sem crédito na cadeia</b>: é o número que pesa no preço final. Quando o cliente é consumidor final, ninguém recupera a CBS, e o Simples puro quase sempre sai melhor.</p></div>
+<h3>Cuidados antes de optar</h3>
+<ul>
+<li><b>Preço:</b> no híbrido, a CBS precisa ser somada ao preço. Se o preço ficar igual, a margem cai.</li>
+<li><b>Caixa:</b> com o split payment, a CBS é separada na hora do recebimento.</li>
+<li><b>Sistema e notas:</b> emissor configurado para destacar CBS e IBS com a alíquota cheia e apurar créditos.</li>
+<li><b>Fator R e sublimites</b> continuam valendo para o restante do DAS.</li>
+<li><b>Revisão a cada semestre:</b> se a carteira de clientes mudar, a melhor opção pode mudar.</li>
 </ul>
 <div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">LC 123/2006 ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="reducoes">8. Reduções, benefícios e regimes específicos</h2>
+<h2 id="reducoes">9. Reduções, benefícios e regimes específicos</h2>
 <div class="scroll"><table><tr><th>Tratamento</th><th>Principais casos</th></tr>
 <tr><td class="num"><b>Alíquota zero</b></td><td>Cesta Básica Nacional de Alimentos, medicamentos e dispositivos médicos listados, hortícolas, frutas e ovos, transporte público coletivo urbano, ensino superior no ProUni, automóveis para pessoas com deficiência e taxistas</td></tr>
 <tr><td class="num"><b>Redução de 60%</b></td><td>Educação, saúde, dispositivos médicos e de acessibilidade, alimentos para consumo humano, higiene pessoal e limpeza de consumo popular, produtos e insumos agropecuários, produções artísticas e culturais, segurança nacional</td></tr>
@@ -384,12 +435,12 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <p>Alguns setores têm regras próprias de base e alíquota: <b>combustíveis</b> (cobrança monofásica, uma única vez na cadeia), <b>serviços financeiros</b>, <b>planos de saúde</b>, <b>bens imóveis</b> (redução de cerca de 50% na venda e 70% na locação), <b>cooperativas</b>, <b>bares, restaurantes, hotelaria e agências de turismo</b>, <b>concursos de prognósticos</b> e <b>sociedades anônimas do futebol</b>.</p>
 <div class="laws"><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="seletivo">9. Imposto Seletivo</h2>
+<h2 id="seletivo">10. Imposto Seletivo</h2>
 <p>Tributo extra, cobrado <b>uma única vez</b>, sobre bens e serviços prejudiciais à saúde ou ao meio ambiente. Começa em 2027. As alíquotas de cada item são fixadas por lei ordinária.</p>
 <div class="two"><ul><li>Veículos, embarcações e aeronaves</li><li>Produtos fumígenos (cigarros e similares)</li><li>Bebidas alcoólicas</li></ul><ul><li>Bebidas açucaradas</li><li>Bens minerais extraídos (alíquota máxima de 0,25%)</li><li>Concursos de prognósticos e apostas</li></ul></div>
 <p>Não incide sobre exportações, exceto na extração mineral, nem sobre energia elétrica e telecomunicações. Compõe a base da CBS e do IBS.</p>
 
-<h2 id="icms">10. ICMS e ISS na transição</h2>
+<h2 id="icms">11. ICMS e ISS na transição</h2>
 <div class="two"><div><h3>Continua igual (2027 e 2028)</h3><ul>
 <li>Apuração pela <b>conta gráfica</b>: débitos das saídas menos créditos das entradas, com transporte do saldo credor.</li>
 <li><b>EFD ICMS/IPI (SPED Fiscal)</b> mensal; o bloco do IPI segue para os produtos que ainda pagam IPI.</li>
@@ -402,7 +453,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <li>Benefícios de ICMS onerosos têm compensação por um fundo federal até 2032.</li></ul></div></div>
 <div class="box warn"><p><b>Saldo credor de ICMS:</b> o que existir no fim de 2032, depois de homologado pelo estado, poderá ser compensado com o IBS ou ressarcido em até 240 parcelas mensais. Mantenha o saldo conciliado e documentado desde já.</p></div>
 
-<h2 id="ipi">11. IPI e Zona Franca de Manaus</h2>
+<h2 id="ipi">12. IPI e Zona Franca de Manaus</h2>
 <p>A partir de 2027 o IPI tem <b>alíquota zero</b> para quase tudo. Ele continua apenas para produtos com <b>fabricação incentivada na Zona Franca de Manaus</b>, para preservar a vantagem competitiva da região até 2073. Quem fabrica esses itens fora da ZFM continua pagando IPI; quem produz lá segue isento.</p>
 <ul>
 <li>Critério legal: produto fabricado na ZFM em 2024 ou com projeto aprovado pela Suframa. A lista de NCMs é definida por decreto.</li>
@@ -412,7 +463,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box"><p><b>Exemplo, NCM 7314.41.00</b> (telas, grades e redes de aço galvanizadas): IPI de 9,75% hoje. A tendência é alíquota zero em 2027, porque não é produto típico da ZFM. Confirme no decreto com a lista oficial.</p></div>
 <div class="laws"><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/documentos-e-arquivos/tipi.docx/@@download/file" target="_blank" rel="noopener">TIPI (Receita) ↗</a><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
 
-<h2 id="split">12. Split payment</h2>
+<h2 id="split">13. Split payment</h2>
 <p>No momento do pagamento de uma compra, o banco ou a instituição de pagamento <b>separa automaticamente a CBS e o IBS</b> e envia direto ao governo. O fornecedor recebe o valor líquido.</p>
 <div class="scroll"><table><tr><th>Compra de R$ 1.000 + R$ 105 de CBS/IBS (2027)</th><th>Hoje</th><th>Com split payment</th></tr>
 <tr><td>Fornecedor recebe</td><td class="num">R$ 1.105</td><td class="num"><b>R$ 1.000</b></td></tr>
@@ -424,7 +475,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div><h3>Modalidades e efeitos</h3><ul>
 <li><b>Padrão:</b> consulta nota a nota; é o principal entre empresas.</li><li><b>Simplificado:</b> opcional no varejo; percentual fixo com acerto posterior.</li><li><b>Dinheiro</b> e meios não integrados: recolhimento normal.</li><li><b>Fornecedor:</b> perde o giro do imposto e precisa replanejar o caixa.</li><li>Implantação <b>gradual</b>, com datas definidas em regulamento.</li></ul></div></div>
 
-<h2 id="garantir">13. Como garantir o crédito nas compras</h2>
+<h2 id="garantir">14. Como garantir o crédito nas compras</h2>
 <p>O crédito do comprador só é liberado quando o imposto do fornecedor foi <b>efetivamente pago</b>.</p>
 <div class="scroll"><table><tr><th>Forma de quitação</th><th>Efeito no seu crédito</th></tr>
 <tr><td>Split payment</td><td>Disponível quase automaticamente.</td></tr>
@@ -438,13 +489,13 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box"><p><b>Recolhimento pelo comprador é condição comercial?</b> Não apenas. É uma <b>faculdade prevista na LC 214/2025</b> quando o pagamento não passa pelo split payment e não depende de autorização do fornecedor. Mesmo assim, convém combinar antes por causa do caixa do fornecedor, de boletos emitidos pelo valor cheio, de duplicatas descontadas em banco e da conciliação dos dois lados.</p>
 <p><b>Cláusula sugerida:</b> <i>"O comprador poderá recolher diretamente a CBS e o IBS incidentes, deduzindo o valor do pagamento ao fornecedor, conforme a LC 214/2025."</i></p></div>
 
-<h2 id="comercio">14. Exportação e importação</h2>
+<h2 id="comercio">15. Exportação e importação</h2>
 <div class="two"><div><h3>Exportação</h3><ul>
 <li>Bens e serviços exportados são <b>imunes</b> à CBS e ao IBS.</li><li>O exportador <b>mantém os créditos</b> das compras e pode pedir ressarcimento.</li><li>Há regimes de suspensão para compras destinadas à exportação e para drawback.</li></ul></div>
 <div><h3>Importação</h3><ul>
 <li>CBS e IBS incidem na importação de bens e serviços, com a mesma alíquota do produto nacional.</li><li>O importador contribuinte toma crédito do que pagou.</li><li>Serviços contratados do exterior também são tributados, inclusive plataformas digitais.</li></ul></div></div>
 
-<h2 id="nfe">15. Nota fiscal e obrigações</h2>
+<h2 id="nfe">16. Nota fiscal e obrigações</h2>
 <ul>
 <li><b>NF-e, NFC-e, CT-e e NFS-e</b> com grupos próprios de CBS, IBS e IS, código de situação tributária e código de classificação tributária por item.</li>
 <li><b>NFS-e padrão nacional</b> para serviços, integrada ao novo sistema.</li>
@@ -454,7 +505,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box warn"><p>Erros de cadastro, como NCM, código de serviço ou classificação errados, passam a afetar o crédito do cliente. Revise o cadastro de produtos e serviços antes de 2027.</p></div>
 <div class="laws"><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener">Portal SPED ↗</a></div>
 
-<h2 id="danfe">16. DANFE da reforma (NT 2026.010)</h2>
+<h2 id="danfe">17. DANFE da reforma (NT 2026.010)</h2>
 <p>A <b>Nota Técnica 2026.010</b> do Portal da NF-e define o novo leiaute de impressão do <b>DANFE da NF-e (modelo 55)</b> com IBS, CBS e Imposto Seletivo. Ela muda só a impressão, em papel e em PDF; o leiaute do XML continua o das notas técnicas da reforma.</p>
 <div class="scroll"><table><tr><th>Ponto</th><th>O que diz</th></tr>
 <tr><td>Versão e aprovação</td><td>NT 2026.010 v1.00, aprovada pelo Ato Técnico Conjunto RFB/SUFIS/CGIBS nº 8/2026, publicado em 01/10/2026</td></tr>
@@ -478,7 +529,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <div class="box warn"><p><b>Modelo ilustrativo.</b> Não consegui acessar o PDF oficial da NT a partir deste ambiente; o desenho foi montado com os campos e regras divulgados em resumos da NT. A posição exata dos campos, os rótulos impressos, o campo do Imposto Seletivo e a divisão do IBS entre UF e município em 2027 devem ser conferidos na NT 2026.010 v1.00 no Portal da NF-e antes de ajustar o emissor.</p></div>
 <div class="laws"><a href="https://www.nfe.fazenda.gov.br/portal/principal.aspx" target="_blank" rel="noopener">Portal Nacional da NF-e ↗</a></div>
 
-<h2 id="contratos">17. Preços e contratos</h2>
+<h2 id="contratos">18. Preços e contratos</h2>
 <ul>
 <li><b>Preço por fora:</b> a CBS e o IBS são somados ao preço, como um IVA. Defina se suas tabelas mostram preço líquido ou com imposto.</li>
 <li><b>Margem:</b> recalcule considerando o fim do PIS/Cofins embutido, o IPI zerado e os créditos novos.</li>
@@ -487,18 +538,18 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <li><b>Caixa:</b> com o split payment, o imposto sai no recebimento, não no mês seguinte.</li>
 </ul>
 
-<h2 id="faq">18. Perguntas frequentes</h2>
+<h2 id="faq">19. Perguntas frequentes</h2>
 <details><summary>O ICMS continua sendo apurado pela conta gráfica e pelo SPED?</summary><p>Sim. Em 2027 e 2028 nada muda no ICMS. De 2029 a 2032 a apuração é a mesma, com alíquotas reduzidas. A CBS e o IBS ficam em sistema separado.</p></details>
 <details><summary>Como sei se o fornecedor recolheu a CBS e o IBS?</summary><p>Pela apuração assistida da Receita e do Comitê Gestor, que mostra cada nota de entrada com o crédito liberado ou pendente. Não é preciso pedir comprovante ao fornecedor.</p></details>
 <details><summary>Posso reter e recolher o imposto do fornecedor?</summary><p>Sim, quando o pagamento não passa pelo split payment. É uma faculdade da lei; o valor é descontado do pagamento ao fornecedor. Combine antes e coloque no contrato.</p></details>
 <details><summary>Quais produtos continuam com IPI?</summary><p>Só os que têm fabricação incentivada na Zona Franca de Manaus, conforme lista por NCM definida em decreto. Os demais ficam com alíquota zero.</p></details>
-<details><summary>Empresa do Simples vai pagar mais?</summary><p>O DAS não muda. A diferença aparece para quem vende a outras empresas, porque o cliente aproveita menos crédito. Nesses casos vale simular a opção pelo regime regular de CBS e IBS.</p></details>
+<details><summary>Empresa do Simples vai pagar mais?</summary><p>O DAS não muda. A diferença aparece para quem vende a outras empresas, porque o cliente aproveita menos crédito. Nesses casos vale simular o regime híbrido, com CBS e IBS fora do DAS (seção 8).</p></details>
 <details><summary>O saldo credor de PIS e Cofins se perde em 2027?</summary><p>Não, desde que esteja apurado e registrado na EFD-Contribuições até 31/12/2026. Ele passa a abater a CBS, com preferência sobre os créditos novos, no prazo de 5 anos da origem. Ressarcimento em dinheiro só para créditos que já tinham esse direito.</p></details>
 <details><summary>Tenho estoque comprado no Lucro Presumido. Ganho algum crédito?</summary><p>Sim. O art. 381 da LC 214 concede crédito presumido de CBS de 9,25% sobre bens em estoque na virada que não geraram crédito de PIS e Cofins. É preciso inventário, apuração até 30/06/2027, e o uso é em 12 parcelas, só contra a CBS.</p></details>
 <details><summary>E o saldo credor de IPI?</summary><p>Não há regra de transição na LC 214. Vale a lei do IPI (art. 11 da Lei 9.779/1999): ressarcimento ou compensação com outros tributos federais, em até 5 anos da origem.</p></details>
 <details><summary>O que fazer com o saldo credor de ICMS?</summary><p>Mantê-lo conciliado. O saldo existente no fim de 2032 poderá ser compensado com o IBS ou ressarcido em até 240 parcelas, depois de homologado pelo estado.</p></details>
 
-<h2 id="glossario">19. Glossário</h2>
+<h2 id="glossario">20. Glossário</h2>
 <dl>
 <dt>IVA dual</dt><dd>Imposto sobre valor agregado dividido em dois: CBS federal e IBS subnacional.</dd>
 <dt>Alíquota de referência</dt><dd>Alíquota fixada pelo Senado para manter a arrecadação; cada ente pode adotar outra para o IBS.</dd>
@@ -510,7 +561,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <dt>Monofásico</dt><dd>Imposto cobrado uma única vez na cadeia, como nos combustíveis.</dd>
 </dl>
 
-<h2 id="legislacao">20. Legislação</h2>
+<h2 id="legislacao">21. Legislação</h2>
 <div class="scroll"><table><tr><th>Norma</th><th>O que trata</th></tr>
 <tr><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener"><b>EC 132/2023</b> ↗</a></td><td>Emenda da Reforma Tributária: cria CBS, IBS e IS e o cronograma de 2026 a 2033</td></tr>
 <tr><td><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener"><b>LC 214/2025</b> ↗</a></td><td>Regulamenta IBS, CBS e IS: alíquotas, reduções, créditos, split payment, recolhimento pelo adquirente, IPI e ZFM, Simples, regimes específicos</td></tr>
@@ -522,7 +573,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <tr><td><a href="https://sped.rfb.gov.br/" target="_blank" rel="noopener"><b>Portal SPED</b> ↗</a></td><td>EFD ICMS/IPI, ECD, ECF e leiautes de documentos fiscais</td></tr></table></div>
 <p style="font-size:14px;color:var(--mute)">Leis complementares posteriores, resoluções do Senado, decretos e atos do Comitê Gestor completam a regulamentação. Confira sempre a redação vigente.</p>
 
-<h2 id="checklist">21. Checklist para 2027</h2>
+<h2 id="checklist">22. Checklist para 2027</h2>
 <p style="font-size:14px;color:var(--mute)">Marque o que já foi feito. As marcações ficam salvas só neste navegador.</p>
 <ul class="chk" id="chk"></ul>
 
@@ -552,6 +603,29 @@ function calc(){
 ['c_reg','c_fat','c_red','c_comp','c_ins','c_al'].forEach(id=>$(id).addEventListener('input',calc));
 $('c_reset').addEventListener('click',()=>{$('calc').reset();calc()});
 calc();
+
+const SN={I:[[180e3,4,0,15.5],[360e3,7.3,5940,15.5],[720e3,9.5,13860,15.5],[1.8e6,10.7,22500,15.5],[3.6e6,14.3,87300,15.5],[4.8e6,19,378000,34.4]],
+II:[[180e3,4.5,0,14],[360e3,7.8,5940,14],[720e3,10,13860,14],[1.8e6,11.2,22500,14],[3.6e6,14.7,85500,14],[4.8e6,30,720000,25.5]],
+III:[[180e3,6,0,15.6],[360e3,11.2,9360,17.1],[720e3,13.5,17640,16.6],[1.8e6,16,35640,16.6],[3.6e6,21,125640,15.6],[4.8e6,33,648000,19.5]],
+IV:[[180e3,4.5,0,21.5],[360e3,9,8100,25],[720e3,10.2,12420,24],[1.8e6,14,39780,23],[3.6e6,22,183780,22],[4.8e6,33,828000,25]],
+V:[[180e3,15.5,0,17.15],[360e3,18,4500,17.15],[720e3,19.5,9900,18.15],[1.8e6,20.5,17100,19.15],[3.6e6,23,62100,17.15],[4.8e6,30.5,540000,20]]};
+function sim(){
+ const tb=SN[$('s_anx').value],fat=n('s_fat'),rbt=n('s_rbt')||fat*12,b2b=Math.min(n('s_b2b'),100)/100,comp=n('s_comp'),red=+$('s_red').value,al=n('s_al')/100;
+ const fx=tb.findIndex(f=>rbt<=f[0]),f=tb[fx<0?5:fx],ef=rbt>0?Math.max((rbt*f[1]/100-f[2])/rbt,0):f[1]/100,sh=f[3]/100;
+ const das=fat*ef,cbsDas=das*sh,credA=fat*b2b*ef*sh;
+ const dasB=das-cbsDas,deb=fat*al*(1-red),cr=comp*al,cbsB=Math.max(deb-cr,0),sal=Math.max(cr-deb,0),totB=dasB+cbsB,credB=fat*b2b*al*(1-red);
+ const netA=das-credA,netB=totB-credB,d=netB-netA,best=d<0?'Regime híbrido':'Simples puro';
+ $('s_out').innerHTML=`<p style="grid-column:1/-1;margin:0"><b>${fx<0?'Acima do limite do Simples: ':''}Faixa ${(fx<0?5:fx)+1}</b>, alíquota efetiva de ${pc(ef*100)}; parcela de CBS (antiga PIS/Cofins) de ${pc(f[3])} do DAS.</p>`+
+ box('Simples puro: DAS',brl(das))+box('Simples puro: crédito dos seus clientes',brl(credA))+
+ box('Híbrido: DAS sem a CBS',brl(dasB))+box('Híbrido: CBS a pagar',brl(cbsB))+
+ box('Híbrido: total de impostos',brl(totB))+box('Híbrido: crédito dos seus clientes',brl(credB))+
+ box('Imposto sem crédito na cadeia: Simples puro',brl(netA))+box('Imposto sem crédito na cadeia: híbrido',brl(netB))+
+ box('Tende a ser melhor: '+best,brl(Math.abs(d))+' por mês','big')+
+ `<p>${sal?'No híbrido, os créditos superam o débito: saldo credor de '+brl(sal)+'. ':''}No híbrido você paga ${brl(Math.abs(totB-das))} ${totB>=das?'a mais':'a menos'} de imposto por mês, e seus clientes empresa recuperam ${brl(credB-credA)} a mais de crédito. Simulação simplificada: usa as tabelas da LC 123 (sem Fator R, sublimites, ICMS-ST ou IBS de 0,1%) e supõe que, no híbrido, a CBS é somada ao preço.</p>`;
+}
+['s_anx','s_rbt','s_fat','s_b2b','s_comp','s_red','s_al'].forEach(id=>$(id).addEventListener('input',sim));
+$('s_reset').addEventListener('click',()=>{$('sim').reset();sim()});
+sim();
 document.querySelectorAll('main h2').forEach(h=>{const m=h.firstChild&&h.firstChild.nodeType===3&&h.firstChild.nodeValue.match(/^(\d+)\.\s*/);if(m){h.firstChild.nodeValue=h.firstChild.nodeValue.slice(m[0].length);const sp=document.createElement('span');sp.className='sn';sp.textContent=m[1];h.prepend(sp)}});
 const prog=$('prog'),links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
 const onScroll=()=>{const d=document.documentElement,mx=d.scrollHeight-d.clientHeight;prog.style.width=(mx>0?d.scrollTop/mx*100:0)+'%';let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<140)cur=sc}links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on&&getComputedStyle(a.parentNode).display==='flex')a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})};
@@ -597,7 +671,7 @@ function danfe(k){
 const segB=[...document.querySelectorAll('.seg button')];
 segB.forEach(bt=>bt.addEventListener('click',()=>{segB.forEach(x=>x.setAttribute('aria-pressed',x===bt));danfe(bt.dataset.k)}));
 danfe('t26');
-const C=["Simular a carga de CBS (10,4%) em comparação com o PIS e a Cofins de hoje","Acompanhar a promulgação da resolução do Senado (referência de 10,5%)","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Fazer o inventário valorado do estoque em 31/12/2026 (crédito presumido de 9,25%)","Escriturar todos os créditos de PIS e Cofins na EFD-Contribuições até 31/12/2026","Pedir ressarcimento ou compensação do saldo credor de IPI","Atualizar o emissor para o novo DANFE da NT 2026.010 (produção em 01/12/2026)","Conciliar o saldo credor de ICMS","Simples: avaliar a opção por CBS e IBS fora do DAS","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
+const C=["Simular a carga de CBS (10,4%) em comparação com o PIS e a Cofins de hoje","Acompanhar a promulgação da resolução do Senado (referência de 10,5%)","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Fazer o inventário valorado do estoque em 31/12/2026 (crédito presumido de 9,25%)","Escriturar todos os créditos de PIS e Cofins na EFD-Contribuições até 31/12/2026","Pedir ressarcimento ou compensação do saldo credor de IPI","Atualizar o emissor para o novo DANFE da NT 2026.010 (produção em 01/12/2026)","Conciliar o saldo credor de ICMS","Simples: simular o regime híbrido e decidir a opção semestral","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
 let st={};try{st=JSON.parse(localStorage.getItem('guia27chk')||'{}')}catch(e){}
 const ul=document.getElementById('chk');
 ul.innerHTML=C.map((c,i)=>`<li><label><input type="checkbox" id="g${i}" ${st[i]?'checked':''}><span>${c}</span></label></li>`).join('');
