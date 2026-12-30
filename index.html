@@ -141,6 +141,7 @@ dt{font-weight:600}dd{margin:0;color:var(--mute)}
 .dz .num b{display:block;text-align:right}
 .dz .dt{font-size:8.5px;font-weight:700;margin:7px 0 2px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
 .dz .new{background:#ecfdf5;box-shadow:inset 0 0 0 2px #059669}
+.dz .newc{background:#ecfdf5;color:#065f46;font-weight:700}
 .dz .tagn{background:#059669;color:#fff;font-size:7.5px;padding:1px 6px;border-radius:3px;text-transform:none;font-weight:700}
 .dz table{width:100%;border-collapse:collapse;font-size:8.3px}
 .dz tr th,.dz tr td{border:1px solid #000;padding:2px 3px;background:#fff;color:#000;vertical-align:top}
@@ -522,26 +523,29 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <h2 id="danfe">17. DANFE da reforma (NT 2026.010)</h2>
 <p>A <b>Nota Técnica 2026.010</b> do Portal da NF-e define o novo leiaute de impressão do <b>DANFE da NF-e (modelo 55)</b> com IBS, CBS e Imposto Seletivo. Ela muda só a impressão, em papel e em PDF; o leiaute do XML continua o das notas técnicas da reforma.</p>
 <div class="scroll"><table><tr><th>Ponto</th><th>O que diz</th></tr>
-<tr><td>Versão e aprovação</td><td>NT 2026.010 v1.00, aprovada pelo Ato Técnico Conjunto RFB/SUFIS/CGIBS nº 8/2026, publicado em 01/10/2026</td></tr>
-<tr class="hl"><td>Produção</td><td><b>01/12/2026</b>, sem período de testes. O adiamento para 14/12/2026 atingiu outras NTs (2026.005, 2026.006 e 2026.008), não esta</td></tr>
-<tr><td>Novo quadro de totais</td><td><b>"Total do IBS/CBS/IS"</b>, logo depois do quadro de cálculo do ICMS/IPI: Valor do IBS UF (vIBSUF), Valor do IBS Município (vIBSMun), Valor da CBS (vCBS) e Imposto Seletivo</td></tr>
-<tr><td>Itens</td><td>Por item: cClassTrib, base de cálculo (vBC), alíquotas e valores de IBS UF (pIBSUF), IBS Município (pIBSMun), CBS (pCBS) e IS</td></tr>
+<tr><td>Versões</td><td><b>v1.00</b>, aprovada pelo Ato Técnico Conjunto RFB/SUFIS/CGIBS nº 8/2026 (01/10/2026), e <b>v1.10</b>, que ajusta a forma de mostrar preços e totais</td></tr>
+<tr class="hl"><td>Produção</td><td>v1.00 em <b>01/12/2026</b>. Para a v1.10, os resumos falam em implantação <b>até janeiro de 2027</b>, sem dia definido. Confirme no Portal da NF-e</td></tr>
+<tr class="hl"><td>Preço comercial (v1.10)</td><td>As colunas de <b>valor unitário e valor total</b> dos itens passam a mostrar o preço comercial <b>com IBS, CBS e IS</b>, e podem divergir dos campos do XML</td></tr>
+<tr><td>Total da nota (v1.10)</td><td>Quando o XML traz <b>vNFTot</b>, o total impresso tem de ser igual a ele. Como alternativa transitória, o emitente pode explicar a diferença em informações de interesse do fisco (infAdFisco)</td></tr>
+<tr><td>Novo quadro de totais</td><td><b>"Total do IBS/CBS/IS"</b>, logo depois do quadro de cálculo do ICMS/IPI: IBS UF (vIBSUF), IBS Município (vIBSMun), CBS (vCBS), Imposto Seletivo, valores monofásicos de IBS e CBS (inclusive com retenção), o <b>CRT</b> do emitente e um espaço reservado para o regime de apuração</td></tr>
+<tr><td>Itens</td><td>Por item: cClassTrib, base de cálculo (vBC), alíquotas e valores de IBS UF (pIBSUF), IBS Município (pIBSMun), CBS (pCBS), e base, alíquota e valor do IS</td></tr>
 <tr><td>Alíquota efetiva</td><td>Com redução ou compra governamental (grupo gRed), imprime-se a <b>alíquota efetiva</b> (pAliqEfet) no lugar da nominal</td></tr>
-<tr><td>Pendências</td><td>Campo de regime de apuração do IBS/CBS reservado, sem impressão até nova NT; QR Code com alteração futura, sem data. DANFE simplificado e NFC-e têm notas próprias</td></tr></table></div>
+<tr><td>Pendências</td><td>Campo de regime de apuração do IBS/CBS reservado, em branco até nova NT (a tag ainda não existe no XML); QR Code com alteração futura, sem data. DANFE simplificado e NFC-e têm notas próprias</td></tr></table></div>
 
 <h3>Modelos de DANFE</h3>
 <p>Escolha o cenário. As áreas em verde são as novidades da NT 2026.010.</p>
-<div class="seg" role="group" aria-label="Cenário do DANFE"><button type="button" data-k="t26" aria-pressed="true">Dez/2026 (teste)</button><button type="button" data-k="p27" aria-pressed="false">2027 padrão</button><button type="button" data-k="r27" aria-pressed="false">2027 com redução de 60%</button></div>
+<div class="seg" role="group" aria-label="Cenário do DANFE"><button type="button" data-k="t26" aria-pressed="true">Até fev/2027 (teste)</button><button type="button" data-k="p27" aria-pressed="false">A partir de mar/2027</button><button type="button" data-k="r27" aria-pressed="false">Mar/2027 com redução de 60%</button></div>
 <div class="dzwrap"><div class="dz" id="dz"></div></div>
 <p style="font-size:13px;color:var(--mute)">Deslize para os lados no celular para ver o DANFE inteiro. Dados fictícios; base de IBS/CBS simplificada (valor dos produtos menos ICMS).</p>
 <div class="dzleg">
 <div><b>1. Quadro "Total do IBS/CBS/IS"</b>Novo bloco logo abaixo do cálculo do ICMS/IPI, com os totais de IBS UF, IBS Município, CBS e IS.</div>
 <div><b>2. Linha de tributos por item</b>cClassTrib, base, alíquota e valor de cada tributo novo, para cada produto.</div>
 <div><b>3. Alíquota efetiva</b>No cenário com redução, o DANFE mostra a alíquota já reduzida (pAliqEfet), não a cheia.</div>
-<div><b>4. 2026 × 2027</b>Até 28/02/2027 os valores são de teste (CBS 0,9% e IBS 0,1%), sem cobrança. A partir de 01/03/2027 a CBS passa a 10,4% e o IPI vai a zero.</div>
+<div><b>4. Preço com IBS/CBS/IS (v1.10)</b>Nos cenários a partir de março, valor unitário e total dos itens aparecem com IBS, CBS e IS somados, e o total da nota é igual ao vNFTot do XML.</div>
+<div><b>5. Teste × cobrança</b>Até 28/02/2027 os valores são de teste (CBS 0,9% e IBS 0,1%), sem cobrança. A partir de 01/03/2027 a CBS passa a 10,4% e o IPI vai a zero.</div>
 </div>
-<div class="box warn"><p><b>Modelo ilustrativo.</b> Não consegui acessar o PDF oficial da NT a partir deste ambiente; o desenho foi montado com os campos e regras divulgados em resumos da NT. A posição exata dos campos, os rótulos impressos, o campo do Imposto Seletivo e a divisão do IBS entre UF e município em 2027 devem ser conferidos na NT 2026.010 v1.00 no Portal da NF-e antes de ajustar o emissor.</p></div>
-<div class="laws"><a href="https://www.nfe.fazenda.gov.br/portal/principal.aspx" target="_blank" rel="noopener">Portal Nacional da NF-e ↗</a></div>
+<div class="box warn"><p><b>Modelo ilustrativo, com as regras da v1.00 e da v1.10.</b> O desenho segue os campos e regras descritos em resumos técnicos da NT (Tecnospeed, Spedy, Tax360). O PDF oficial está no Portal da NF-e. Antes de ajustar o emissor, confira nele a posição exata dos campos, os rótulos impressos e a divisão do IBS de 0,1% entre UF e município.</p></div>
+<div class="laws"><a href="https://www.nfe.fazenda.gov.br/portal/principal.aspx" target="_blank" rel="noopener">Portal Nacional da NF-e ↗</a><a href="https://blog.tecnospeed.com.br/nt-2026-010-danfe-reforma-tributaria/" target="_blank" rel="noopener">Tecnospeed ↗</a><a href="https://spedy.com.br/blog/novo-danfe-da-reforma-tributaria" target="_blank" rel="noopener">Spedy ↗</a><a href="https://www.tax360.com.br/conteudo/nt-nfe-2026-010-v100-danfe-rtc" target="_blank" rel="noopener">Tax360 ↗</a></div>
 
 <h2 id="contratos">18. Preços e contratos</h2>
 <ul>
@@ -650,9 +654,9 @@ const onScroll=()=>{const d=document.documentElement,mx=d.scrollHeight-d.clientH
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 const DZI=[{cod:'TG-150',desc:'TELA ALAMBRADO GALVANIZADA FIO 12 - 1,50 X 25 M',ncm:'73144100',un:'RL',q:50,vu:320},{cod:'TH-100',desc:'TELA HEXAGONAL GALVANIZADA 1/2" - 1,00 X 50 M',ncm:'73144100',un:'RL',q:20,vu:185}];
-const DZS={t26:{ipi:9.75,cbs:.9,uf:.1,mun:0,red:0,cst:'000',cct:'000001',obs:'Ano-teste 2026: IBS e CBS destacados para validação, compensáveis com PIS/Cofins.'},
- p27:{ipi:0,cbs:10.4,uf:.05,mun:.05,red:0,cst:'000',cct:'000001',obs:'2027: CBS de 10,4% (referência de 10,5% aprovada pelo Senado, menos 0,1 ponto). IPI com alíquota zero. IBS de teste de 0,1% dividido entre UF e município (conferir).'},
- r27:{ipi:0,cbs:10.4,uf:.05,mun:.05,red:.6,cst:'200',cct:'200xxx*',obs:'Cenário hipotético com redução de 60%: o DANFE imprime a alíquota efetiva (pAliqEfet). *cClassTrib conforme a tabela oficial de classificação tributária.'}};
+const DZS={t26:{dt:'15/02/2027',pc:0,ipi:9.75,cbs:.9,uf:.1,mun:0,red:0,cst:'000',cct:'000001',obs:'Período de teste (até 28/02/2027): IBS e CBS destacados só para validação, sem cobrança. PIS, Cofins e IPI seguem normais. Valores dos itens e total da nota sem IBS/CBS.'},
+ p27:{dt:'01/03/2027',pc:1,ipi:0,cbs:10.4,uf:.05,mun:.05,red:0,cst:'000',cct:'000001',obs:'A partir de 01/03/2027: CBS de 10,4% (Resolução do Senado 61/2026: referência de 10,5% menos 0,1 ponto). IPI com alíquota zero. IBS de 0,1% dividido entre UF e município (conferir). NT 2026.010 v1.10: valores dos itens com IBS/CBS/IS; total da nota igual ao vNFTot.'},
+ r27:{dt:'01/03/2027',pc:1,ipi:0,cbs:10.4,uf:.05,mun:.05,red:.6,cst:'200',cct:'200xxx*',obs:'Cenário hipotético com redução de 60%: o DANFE imprime a alíquota efetiva (pAliqEfet). *cClassTrib conforme a tabela oficial de classificação tributária. Valores dos itens com IBS/CBS/IS (v1.10).'}};
 const fm=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fp=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})+'%';
 const cel=(l,v,cl='',fl=1)=>`<div class="c ${cl}" style="flex:${fl}"><small>${l}</small><b>${v}</b></div>`;
@@ -660,29 +664,30 @@ function danfe(k){
  const S=DZS[k],ef=x=>x*(1-S.red);let T={p:0,bc:0,icms:0,ipi:0,uf:0,mun:0,cbs:0};
  const rows=DZI.map(it=>{const v=it.q*it.vu,ic=v*.18,ip=v*S.ipi/100,bc=v-ic,u=bc*ef(S.uf)/100,m=bc*ef(S.mun)/100,c=bc*ef(S.cbs)/100;
   T.p+=v;T.bc+=v;T.icms+=ic;T.ipi+=ip;T.uf+=u;T.mun+=m;T.cbs+=c;
-  const al=S.red?'alíq. efetiva ':'';
-  return `<tr><td>${it.cod}</td><td>${it.desc}</td><td>${it.ncm}</td><td>0102</td><td>5102</td><td>${it.un}</td><td class="n">${fm(it.q)}</td><td class="n">${fm(it.vu)}</td><td class="n">${fm(v)}</td><td class="n">${fm(v)}</td><td class="n">${fm(ic)}</td><td class="n">${fm(ip)}</td><td class="n">18,00</td><td class="n">${fm(S.ipi)}</td></tr>
-  <tr class="sub"><td colspan="14">CST IBS/CBS <b>${S.cst}</b> · cClassTrib <b>${S.cct}</b> · BC IBS/CBS <b>${fm(bc)}</b> · IBS UF ${al}<b>${fp(ef(S.uf))}</b> = <b>${fm(u)}</b> · IBS Mun ${al}<b>${fp(ef(S.mun))}</b> = <b>${fm(m)}</b> · CBS ${al}<b>${fp(ef(S.cbs))}</b> = <b>${fm(c)}</b> · IS <b>0,00</b></td></tr>`}).join('');
- const vnf=T.p+T.ipi;
+  const al=S.red?'alíq. efetiva ':'',vc=S.pc?v+u+m+c:v,vuc=vc/it.q,g=S.pc?' newc':'';
+  return `<tr><td>${it.cod}</td><td>${it.desc}</td><td>${it.ncm}</td><td>0102</td><td>5102</td><td>${it.un}</td><td class="n">${fm(it.q)}</td><td class="n${g}">${fm(vuc)}</td><td class="n${g}">${fm(vc)}</td><td class="n">${fm(v)}</td><td class="n">${fm(ic)}</td><td class="n">${fm(ip)}</td><td class="n">18,00</td><td class="n">${fm(S.ipi)}</td></tr>
+  <tr class="sub"><td colspan="14">CST IBS/CBS <b>${S.cst}</b> · cClassTrib <b>${S.cct}</b> · BC IBS/CBS <b>${fm(bc)}</b> · IBS UF ${al}<b>${fp(ef(S.uf))}</b> = <b>${fm(u)}</b> · IBS Mun ${al}<b>${fp(ef(S.mun))}</b> = <b>${fm(m)}</b> · CBS ${al}<b>${fp(ef(S.cbs))}</b> = <b>${fm(c)}</b> · BC IS <b>0,00</b> · IS <b>0,00%</b> = <b>0,00</b></td></tr>`}).join('');
+ const vnf=T.p+T.ipi+(S.pc?T.uf+T.mun+T.cbs:0);
  $('dz').innerHTML=`<div class="wm">SEM VALOR FISCAL<br>MODELO ILUSTRATIVO</div>
  <div class="r"><div class="c" style="flex:2.4"><small>Recebemos de EMPRESA EXEMPLO DE TELAS LTDA os produtos constantes da nota fiscal indicada ao lado</small><b>&nbsp;</b></div><div class="c" style="flex:1"><small>NF-e</small><b>Nº 000.001.234 · SÉRIE 1</b></div></div>
  <div class="r" style="margin-top:6px"><div class="c" style="flex:2.2;min-height:78px"><b style="font-size:12px">EMPRESA EXEMPLO DE TELAS LTDA</b><br>RUA EXEMPLO, 100 – CENTRO<br>CIDADE EXEMPLO – UF – CEP 00000-000<br>FONE (00) 0000-0000</div>
  <div class="c" style="flex:1;text-align:center"><div class="big">DANFE</div><small style="text-transform:none">Documento Auxiliar da Nota Fiscal Eletrônica</small><b>1 – SAÍDA</b><br><b>Nº 000.001.234</b><br><b>SÉRIE 1 · FOLHA 1/1</b></div>
  <div class="c" style="flex:2.4"><div class="bars"></div><small>Chave de acesso</small><b style="font-size:8.5px">0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000</b><br><small style="text-transform:none">Consulta de autenticidade no portal nacional da NF-e ou no site da Sefaz autorizadora</small></div></div>
- <div class="r">${cel('Natureza da operação','VENDA DE MERCADORIA','',3)}${cel('Protocolo de autorização de uso','000000000000000 – 01/12/2026 10:00','',2)}</div>
+ <div class="r">${cel('Natureza da operação','VENDA DE MERCADORIA','',3)}${cel('Protocolo de autorização de uso','000000000000000 – '+S.dt+' 10:00','',2)}</div>
  <div class="r">${cel('Inscrição estadual','000.000.000.000')}${cel('Insc. estadual do subst. trib.','')}${cel('CNPJ','00.000.000/0001-00')}</div>
  <div class="dt">Destinatário / remetente</div>
- <div class="r">${cel('Nome / razão social','CLIENTE EXEMPLO COMÉRCIO LTDA','',3)}${cel('CNPJ / CPF','00.000.000/0002-00','',1.4)}${cel('Data da emissão','01/12/2026')}</div>
+ <div class="r">${cel('Nome / razão social','CLIENTE EXEMPLO COMÉRCIO LTDA','',3)}${cel('CNPJ / CPF','00.000.000/0002-00','',1.4)}${cel('Data da emissão',S.dt)}</div>
  <div class="r">${cel('Endereço','AV. MODELO, 500','',2.2)}${cel('Bairro','INDUSTRIAL')}${cel('Município','CIDADE EXEMPLO')}${cel('UF','UF','',.3)}${cel('Inscrição estadual','000.000.000.000')}</div>
  <div class="dt">Cálculo do imposto</div>
  <div class="r">${cel('Base de cálc. do ICMS',fm(T.bc),'num')}${cel('Valor do ICMS',fm(T.icms),'num')}${cel('Base cálc. ICMS ST','0,00','num')}${cel('Valor do ICMS ST','0,00','num')}${cel('Valor total dos produtos',fm(T.p),'num')}</div>
- <div class="r">${cel('Valor do frete','0,00','num')}${cel('Valor do seguro','0,00','num')}${cel('Desconto','0,00','num')}${cel('Outras desp.','0,00','num')}${cel('Valor do IPI',fm(T.ipi),'num')}${cel('Valor total da nota',fm(vnf),'num')}</div>
+ <div class="r">${cel('Valor do frete','0,00','num')}${cel('Valor do seguro','0,00','num')}${cel('Desconto','0,00','num')}${cel('Outras desp.','0,00','num')}${cel('Valor do IPI',fm(T.ipi),'num')}${cel(S.pc?'Valor total da nota (vNFTot)':'Valor total da nota',fm(vnf),S.pc?'num new':'num')}</div>
  <div class="dt">Total do IBS/CBS/IS <span class="tagn">Novo · NT 2026.010</span></div>
  <div class="r">${cel('Valor do IBS UF',fm(T.uf),'num new')}${cel('Valor do IBS Município',fm(T.mun),'num new')}${cel('Valor total do IBS',fm(T.uf+T.mun),'num new')}${cel('Valor da CBS',fm(T.cbs),'num new')}${cel('Valor do IS','0,00','num new')}</div>
+ <div class="r">${cel('IBS monofásico','0,00','num new')}${cel('CBS monofásica','0,00','num new')}${cel('IBS/CBS mono. retidos','0,00','num new')}${cel('CRT','3 – REGIME NORMAL','new')}${cel('Regime de apuração','(reservado)','new',1.2)}</div>
  <div class="dt">Transportador / volumes transportados</div>
  <div class="r">${cel('Razão social','TRANSPORTES EXEMPLO LTDA','',2.5)}${cel('Frete','0 – EMITENTE')}${cel('Placa','AAA0A00')}${cel('UF','UF','',.4)}${cel('Quantidade','70')}${cel('Espécie','ROLOS')}</div>
  <div class="dt">Dados dos produtos / serviços <span class="tagn">Linha verde por item: IBS/CBS/IS</span></div>
- <table><tr><th>CÓDIGO</th><th>DESCRIÇÃO DO PRODUTO / SERVIÇO</th><th>NCM/SH</th><th>CST</th><th>CFOP</th><th>UN</th><th>QUANT.</th><th>VALOR UNIT.</th><th>VALOR TOTAL</th><th>B. CÁLC. ICMS</th><th>VALOR ICMS</th><th>VALOR IPI</th><th>ALÍQ. ICMS</th><th>ALÍQ. IPI</th></tr>${rows}</table>
+ <table>${S.pc?'<tr><td colspan="14" class="newc" style="text-align:left">* Valor unitário e total com IBS, CBS e IS (preço comercial, NT 2026.010 v1.10)</td></tr>':''}<tr><th>CÓDIGO</th><th>DESCRIÇÃO DO PRODUTO / SERVIÇO</th><th>NCM/SH</th><th>CST</th><th>CFOP</th><th>UN</th><th>QUANT.</th><th>VALOR UNIT.${S.pc?'*':''}</th><th>VALOR TOTAL${S.pc?'*':''}</th><th>B. CÁLC. ICMS</th><th>VALOR ICMS</th><th>VALOR IPI</th><th>ALÍQ. ICMS</th><th>ALÍQ. IPI</th></tr>${rows}</table>
  <div class="dt">Dados adicionais</div>
  <div class="r"><div class="c" style="flex:2;min-height:48px"><small>Informações complementares</small>${S.obs}</div><div class="c" style="flex:1"><small>Reservado ao fisco</small></div></div>`;
 }
