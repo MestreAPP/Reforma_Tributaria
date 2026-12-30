@@ -77,8 +77,8 @@ header p{max-width:62ch;font-size:18px;margin-top:18px}
 .toc b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;margin:1px 0;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.35;counter-increment:t;transition:background .15s,color .15s}
 .toc a:before{content:counter(t);flex:none;min-width:1.6em;font:700 12px "Plus Jakarta Sans",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
-.toc a[href="#calculadora"],.toc a[href="#simulador"]{counter-increment:none}
-.toc a[href="#calculadora"]:before,.toc a[href="#simulador"]:before{content:"↳"}
+.toc a[href="#calculadora"],.toc a[href="#simulador"],.toc a[href="#calc-contratos"]{counter-increment:none}
+.toc a[href="#calculadora"]:before,.toc a[href="#simulador"]:before,.toc a[href="#calc-contratos"]:before{content:"↳"}
 .toc a:hover{background:var(--soft);color:var(--accink)}
 .toc a.on{background:var(--acc);color:#fff;font-weight:600;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
 .toc a.on:before{color:rgba(255,255,255,.8)}
@@ -130,6 +130,14 @@ dt{font-weight:600}dd{margin:0;color:var(--mute)}
 .out .big small{color:#a7f3d0}
 .out .big strong{font-size:34px}
 .out p{grid-column:1/-1;font-size:13px;color:var(--mute);margin:4px 0 0;line-height:1.5}
+.out .memo{grid-column:1/-1;background:none;padding:0;overflow-x:auto}
+.out .memo table{width:100%;font-size:13.5px;margin:0}
+.out .memo td{padding:6px 8px}
+.out .memo td.num{white-space:nowrap}
+.out .memo tr.tt td{font-weight:700;background:var(--soft)}
+.out .memo tr.hd td{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--accink);background:none;padding-top:12px}
+.calc label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.calc label.chk input{width:auto;margin:3px 0 0;flex:none;accent-color:var(--acc)}
 .calc button{font:600 14px Inter,sans-serif;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
 .calc button:hover{border-color:var(--acc)}
 .dzwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:light-dark(#e9edf2,#1a2333);padding:16px;margin:12px 0}
@@ -216,7 +224,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 
 <div class="band"><div class="wrap layout">
 <nav class="toc" aria-label="Índice"><b>Neste guia</b>
-<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#virada">Virada para a CBS</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#simples">Simples e regime híbrido</a><a href="#simulador">Simulador do Simples</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#danfe">DANFE da reforma</a><a href="#contratos">Preços e contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
+<a href="#ideia">A ideia central</a><a href="#cronograma">Cronograma</a><a href="#2027">O que muda em 2027</a><a href="#virada">Virada para a CBS</a><a href="#aliquotas">Alíquotas da CBS</a><a href="#calculadora">Calculadora</a><a href="#credito">Não cumulatividade e créditos</a><a href="#regimes">Impacto por regime</a><a href="#simples">Simples e regime híbrido</a><a href="#simulador">Simulador do Simples</a><a href="#reducoes">Reduções e regimes específicos</a><a href="#seletivo">Imposto Seletivo</a><a href="#icms">ICMS e ISS na transição</a><a href="#ipi">IPI e Zona Franca</a><a href="#split">Split payment</a><a href="#garantir">Garantir o crédito</a><a href="#comercio">Exportação e importação</a><a href="#nfe">Nota fiscal e obrigações</a><a href="#danfe">DANFE da reforma</a><a href="#contratos">Preços e contratos</a><a href="#calc-contratos">Calculadora de contratos</a><a href="#faq">Perguntas frequentes</a><a href="#glossario">Glossário</a><a href="#legislacao">Legislação</a><a href="#checklist">Checklist</a>
 </nav>
 <main>
 
@@ -579,6 +587,29 @@ footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;c
 <li><b>Fornecedores:</b> compare o custo líquido, descontado o crédito. Um preço menor de fornecedor do Simples pode sair mais caro.</li>
 <li><b>Caixa:</b> com o split payment, o imposto sai no recebimento, não no mês seguinte.</li>
 </ul>
+<h3 id="calc-contratos">Calculadora de contratos: repasse do preço do fornecedor para 2027</h3>
+<p>Refaz o preço de um contrato ou pedido para depois de 01/03/2027: tira do preço de hoje o PIS/Cofins que acaba, mantém o ICMS/ISS "por dentro", desconta os <b>créditos novos</b> que o fornecedor passa a ter com a CBS e soma CBS e IBS "por fora". Serve para negociar o reequilíbrio do contrato com base em números.</p>
+<form class="calc" id="ctr" onsubmit="return false">
+<div>
+<label>Preço unitário de hoje, sem IPI (R$)<input id="k_p0" type="number" inputmode="decimal" value="3107.0117" step="0.01" min="0"></label>
+<label>Quantidade do contrato ou pedido<input id="k_q" type="number" inputmode="decimal" value="1" step="1" min="0"></label>
+<label>ICMS ou ISS "por dentro" (%)<input id="k_icms" type="number" inputmode="decimal" value="3" step="0.01" min="0" max="99"></label>
+<label>PIS/Cofins do fornecedor hoje<select id="k_reg"><option value="3.65">Cumulativo, 3,65% (Lucro Presumido)</option><option value="9.25">Não cumulativo, 9,25% (Lucro Real, sem créditos)</option><option value="x">Outro percentual efetivo</option></select></label>
+<label id="k_pisL" hidden>PIS/Cofins efetivo embutido no preço (%)<input id="k_pis" type="number" inputmode="decimal" value="5" step="0.01" min="0"></label>
+<label class="chk"><input id="k_t69" type="checkbox"> Tirar o ICMS da base do PIS/Cofins (decisão do STF, Tema 69)</label>
+<label>Crédito novo do fornecedor sobre despesas, SG&amp;A (% do preço de hoje)<input id="k_t2" type="number" inputmode="decimal" value="2.68" step="0.01" min="0"></label>
+<label>Crédito novo do fornecedor sobre matéria-prima (% do preço de hoje)<input id="k_t3" type="number" inputmode="decimal" value="1.26" step="0.01" min="0"></label>
+<label>Tratamento do item na CBS/IBS<select id="k_red"><option value="0">Padrão (sem redução)</option><option value="0.3">Redução de 30%</option><option value="0.5" selected>Redução de 50%</option><option value="0.6">Redução de 60%</option><option value="1">Alíquota zero</option></select></label>
+<label>CBS (%)<input id="k_cbs" type="number" inputmode="decimal" value="10.4" step="0.1" min="0"></label>
+<label>IBS (%)<input id="k_ibs" type="number" inputmode="decimal" value="0.1" step="0.05" min="0"></label>
+<label class="chk"><input id="k_b" type="checkbox"> Incluir CBS e IBS na base do ICMS (se o estado exigir)</label>
+<label>Comprador<select id="k_buy"><option value="0">Não toma crédito (RET, Simples, consumidor final)</option><option value="1">Toma crédito de CBS e IBS (regime regular)</option></select></label>
+<label id="k_chL" hidden>Crédito de PIS/Cofins que o comprador toma hoje (% do preço)<input id="k_ch" type="number" inputmode="decimal" value="9.25" step="0.01" min="0"></label>
+<button type="button" id="k_reset">Restaurar exemplo</button>
+</div>
+<div class="out" id="k_out" aria-live="polite"></div>
+</form>
+<div class="box"><p><b>Como usar na negociação:</b> peça ao fornecedor a memória de cálculo dos créditos novos (despesas e matéria-prima), confirme o enquadramento do item (cClassTrib e eventual redução) e combine se o preço do pedido será líquido, com CBS e IBS por fora. O exemplo inicial reproduz uma planilha real de repasse: veja como o resultado muda sem a redução de 50% ou tirando o ICMS da base do PIS/Cofins.</p></div>
 
 <h2 id="faq">19. Perguntas frequentes</h2>
 <details><summary>A reforma foi adiada?</summary><p>Sim, por dois meses. Pelo acordo homologado no STF em 21/12/2026, a cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo começa em 01/03/2027. Em janeiro e fevereiro seguem PIS, Cofins e IPI. A decisão ainda será referendada pelo Plenário presencial.</p></details>
@@ -672,6 +703,27 @@ function sim(){
 ['s_anx','s_rbt','s_fat','s_b2b','s_comp','s_red','s_al'].forEach(id=>$(id).addEventListener('input',sim));
 $('s_reset').addEventListener('click',()=>{$('sim').reset();sim()});
 sim();
+
+const m2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),f4=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4});
+function ctr(){
+ const reg=$('k_reg').value;$('k_pisL').hidden=reg!=='x';const buy=+$('k_buy').value;$('k_chL').hidden=!buy;
+ const P0=n('k_p0'),q=n('k_q')||1,t=Math.min(n('k_icms'),99)/100,r=(reg==='x'?n('k_pis'):+reg)/100,t69=$('k_t69').checked,t2=n('k_t2')/100,t3=n('k_t3')/100,red=+$('k_red').value,cb=n('k_cbs')/100*(1-red),ib=n('k_ibs')/100*(1-red),B=$('k_b').checked,ch=n('k_ch')/100;
+ const ic0=P0*t,pis0=(t69?P0-ic0:P0)*r,A=P0-ic0-pis0,cr2=P0*t2,cr3=P0*t3,V=Math.max(A-cr2-cr3,0),cbs=V*cb,ibs=V*ib,ic1=t*(V+(B?cbs+ibs:0))/(1-t),ped=V+ic1,nota=ped+cbs+ibs,d=nota/P0-1;
+ const custo0=P0*(1-(buy?ch:0)),custo1=nota-(buy?cbs+ibs:0),dc=custo1/custo0-1;
+ const L=(a,b,c='',cl='')=>`<tr class="${cl}"><td>${a}</td><td>${c}</td><td class="num">${b}</td></tr>`,H=a=>`<tr class="hd"><td colspan="3">${a}</td></tr>`;
+ $('k_out').innerHTML=box('Total da nota 2027 (unitário)','R$ '+f4(nota))+box('Variação da nota',(d>=0?'+':'')+pc(d*100))+
+ box(buy?'Custo líquido do comprador (sem o crédito)':'Custo do comprador (sem crédito)','R$ '+f4(custo1))+box('Variação do custo',(dc>=0?'+':'')+pc(dc*100))+
+ box('Contrato hoje ('+q.toLocaleString('pt-BR')+' un.)',m2(P0*q))+box('Contrato 2027',m2(nota*q))+
+ box(dc<=0?'Economia no contrato para o comprador':'Aumento no contrato para o comprador',m2(Math.abs(custo1-custo0)*q),'big')+
+ `<div class="memo"><table>${H('Preço de hoje')}${L('Preço unitário sem IPI',f4(P0))}${L('(−) ICMS/ISS por dentro','−'+f4(ic0),pc(t*100))}${L('(−) PIS/Cofins','−'+f4(pis0),pc(r*100)+(t69?' sem ICMS na base':' sobre o preço'))}${L('(=) Valor sem tributos (A)',f4(A),'','tt')}
+ ${H('Créditos novos do fornecedor')}${L('(−) Despesas (SG&amp;A)','−'+f4(cr2),pc(t2*100)+' do preço')}${L('(−) Matéria-prima','−'+f4(cr3),pc(t3*100)+' do preço')}${L('(=) Valor líquido = base da CBS e do IBS',f4(V),'sem ICMS/ISS','tt')}
+ ${H('Pedido e nota a partir de 01/03/2027')}${L('(+) ICMS/ISS 2027 por dentro',f4(ic1),pc(t*100)+(B?' com CBS/IBS na base':''))}${L('(=) Preço do pedido sem CBS/IBS',f4(ped),'vai no pedido','tt')}${L('(+) CBS',f4(cbs),pc(cb*100)+(red?' efetiva':''))}${L('(+) IBS',f4(ibs),pc(ib*100)+(red?' efetiva':''))}${L('(=) Total da nota 2027',f4(nota),'','tt')}${L('Total da nota hoje',f4(P0))}</table></div>`+
+ `<p>Créditos novos calculados como percentual do preço de hoje e repassados integralmente. ${buy?'Comprador no regime regular: CBS e IBS voltam como crédito, e o custo compara com o preço de hoje menos o crédito de PIS/Cofins informado.':'Comprador sem crédito: CBS e IBS viram custo, como numa obra no RET.'} Simulação simplificada: não considera IPI, ICMS-ST, frete nem o crédito condicionado ao pagamento.</p>`;
+}
+['k_p0','k_q','k_icms','k_reg','k_pis','k_t69','k_t2','k_t3','k_red','k_cbs','k_ibs','k_b','k_buy','k_ch'].forEach(id=>$(id).addEventListener('input',ctr));
+['k_t69','k_b'].forEach(id=>$(id).addEventListener('change',ctr));
+$('k_reset').addEventListener('click',()=>{$('ctr').reset();ctr()});
+ctr();
 document.querySelectorAll('main h2').forEach(h=>{const m=h.firstChild&&h.firstChild.nodeType===3&&h.firstChild.nodeValue.match(/^(\d+)\.\s*/);if(m){h.firstChild.nodeValue=h.firstChild.nodeValue.slice(m[0].length);const sp=document.createElement('span');sp.className='sn';sp.textContent=m[1];h.prepend(sp)}});
 const prog=$('prog'),links=[...document.querySelectorAll('.toc a')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
 const onScroll=()=>{const d=document.documentElement,mx=d.scrollHeight-d.clientHeight;prog.style.width=(mx>0?d.scrollTop/mx*100:0)+'%';let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<140)cur=sc}links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on&&getComputedStyle(a.parentNode).display==='flex')a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})};
@@ -732,7 +784,7 @@ function danfe(k){
 const segB=[...document.querySelectorAll('.seg button')];
 segB.forEach(bt=>bt.addEventListener('click',()=>{segB.forEach(x=>x.setAttribute('aria-pressed',x===bt));danfe(bt.dataset.k)}));
 danfe('t26');
-const C=["Simular a carga de CBS (10,4%) em comparação com o PIS e a Cofins de hoje","Manter PIS, Cofins e IPI no sistema em janeiro e fevereiro e virar a regra em 01/03/2027","Acompanhar o julgamento do acordo de adiamento no Plenário do STF","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Fazer o inventário valorado do estoque em 31/12/2026 e em 28/02/2027 (crédito presumido de 9,25%)","Escriturar todos os créditos de PIS e Cofins na EFD-Contribuições, inclusive janeiro e fevereiro de 2027","Pedir ressarcimento ou compensação do saldo credor de IPI","Atualizar o emissor para o novo DANFE da NT 2026.010 (produção em 01/12/2026)","Conciliar o saldo credor de ICMS","Simples: simular o regime híbrido e decidir a opção semestral","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
+const C=["Simular a carga de CBS (10,4%) em comparação com o PIS e a Cofins de hoje","Manter PIS, Cofins e IPI no sistema em janeiro e fevereiro e virar a regra em 01/03/2027","Acompanhar o julgamento do acordo de adiamento no Plenário do STF","Revisar a formação de preços (imposto por fora)","Revisar contratos longos e cláusulas de reequilíbrio (use a calculadora de contratos)","Revisar o cadastro: NCM, códigos de serviço e classificação tributária","Adequar o sistema e o emissor de notas (CBS, IBS e IS)","Mapear fornecedores do Simples e o crédito efetivo de cada um","Planejar o fluxo de caixa para o split payment","Conferir as NCMs dos produtos na lista de IPI mantido","Acompanhar na apuração assistida os créditos liberados e pendentes","Incluir nos contratos a cláusula de recolhimento pelo comprador","Fazer o inventário valorado do estoque em 31/12/2026 e em 28/02/2027 (crédito presumido de 9,25%)","Escriturar todos os créditos de PIS e Cofins na EFD-Contribuições, inclusive janeiro e fevereiro de 2027","Pedir ressarcimento ou compensação do saldo credor de IPI","Atualizar o emissor para o novo DANFE da NT 2026.010 (produção em 01/12/2026)","Conciliar o saldo credor de ICMS","Simples: simular o regime híbrido e decidir a opção semestral","Reavaliar o regime tributário (Presumido ou Real)","Treinar as equipes fiscal, financeira e comercial"];
 let st={};try{st=JSON.parse(localStorage.getItem('guia27chk')||'{}')}catch(e){}
 const ul=document.getElementById('chk');
 ul.innerHTML=C.map((c,i)=>`<li><label><input type="checkbox" id="g${i}" ${st[i]?'checked':''}><span>${c}</span></label></li>`).join('');
